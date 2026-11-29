@@ -28,7 +28,12 @@
 [ext_resource type="Script" uid="uid://dfqp6me01bl4c" path="res://main/sprite_2d.gd" id="11_piupu"]
 [ext_resource type="Script" uid="uid://pk4k3ehgs0fc" path="res://main/sprite_2d_7.gd" id="11_vapsy"]
 [ext_resource type="Texture2D" uid="uid://de68vq3bvbj3c" path="res://assets/title_big.png.png" id="14_vapsy"]
+[ext_resource type="Script" uid="uid://dsmljghk66vjb" path="res://main/coin_thingy.gd" id="15_wpkmi"]
+[ext_resource type="Script" uid="uid://erdluvep1ihh" path="res://main/area_2d.gd" id="16_o0l78"]
 [ext_resource type="Script" uid="uid://g2w1kcpqjpsv" path="res://world/screen_flash.gd" id="17_4hmqs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5n2w"]
+radius = 70.00564
 
 [sub_resource type="Theme" id="Theme_4hmqs"]
 
@@ -168,13 +173,29 @@ emoji_menu_enabled = false
 script = ExtResource("4_3wy1v")
 
 [node name="Shop" type="Node2D" parent="." unique_id=228098193]
-visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Shop" unique_id=1600531752]
 modulate = Color(0.29234004, 0.17390001, 0.47, 1)
 position = Vector2(-7.247925e-05, -3.33786e-06)
 scale = Vector2(8.877777, 5.2777777)
 texture = ExtResource("2_grrlh")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Shop" unique_id=2096180055]
+clip_children = 2
+position = Vector2(-211.5, -308.5)
+scale = Vector2(0.5642857, 0.5642857)
+texture = ExtResource("11_oagth")
+script = ExtResource("15_wpkmi")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shop/Sprite2D6" unique_id=1253467314]
+modulate = Color(0.35, 0.35, 0.35, 0.4862745)
+texture = ExtResource("2_grrlh")
+
+[node name="Area2D" type="Area2D" parent="Shop/Sprite2D6" unique_id=1730590534]
+script = ExtResource("16_o0l78")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shop/Sprite2D6/Area2D" unique_id=603613424]
+shape = SubResource("CircleShape2D_d5n2w")
 
 [node name="Label2" type="Label" parent="Shop" unique_id=1879118960]
 offset_left = -613.0
@@ -259,11 +280,6 @@ offset_right = 622.0
 offset_bottom = -297.0
 theme_override_font_sizes/font_size = 30
 text = "exit shop"
-
-[node name="Sprite2D6" type="Sprite2D" parent="Shop" unique_id=2096180055]
-position = Vector2(-211.5, -308.5)
-scale = Vector2(0.5642857, 0.5642857)
-texture = ExtResource("11_oagth")
 
 [node name="Skills" parent="Shop" unique_id=47408911 instance=ExtResource("11_jofbb")]
 position = Vector2(-122, -76)
