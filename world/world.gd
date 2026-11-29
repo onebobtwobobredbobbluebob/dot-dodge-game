@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 		timer2 += delta
 		timer3 += delta
 		timer4 += delta
-		timer5 += delta * 50
+		timer5 += delta * 5
 		timer6 += delta
 		
 
