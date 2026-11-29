@@ -9,7 +9,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	timer += delta * 160
+	timer += delta * 100
 	if timer > 360:
 		timer = fmod(timer, 360)
 	position.x = cos(deg_to_rad(timer)) * 100

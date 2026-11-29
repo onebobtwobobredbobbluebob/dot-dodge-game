@@ -17,7 +17,7 @@ var goal: float = 4
 var goal2: float = 30
 var goal3: float = 22
 var goal4: float = 55
-var goal5: float = 15
+var goal5: float = 0 #15
 var goal6: float = randf_range(140, 250)
 var started = true
 
@@ -74,7 +74,7 @@ func _process(delta: float) -> void:
 		timer2 += delta
 		timer3 += delta
 		timer4 += delta
-		timer5 += delta
+		timer5 += delta * 50
 		timer6 += delta
 		
 

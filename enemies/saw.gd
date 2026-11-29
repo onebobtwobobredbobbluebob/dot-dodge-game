@@ -83,7 +83,7 @@ func particles():
 	$Particles/CPUParticles2D.emitting = true
 	var angle = position.direction_to(GameState.player.position).angle()
 	$Particles.rotation = angle - rotation
-	print(rotation)
+	#print(rotation)
 	var l = (position - GameState.player.position).length()
 	$Particles/CPUParticles2D.position.x = l - 40
 	

@@ -29,9 +29,11 @@ script = ExtResource("3_mad0u")
 script = ExtResource("4_mad0u")
 
 [node name="Orbital" parent="Orbital" unique_id=1761691660 instance=ExtResource("4_fyhu2")]
+visible = false
 position = Vector2(100, 0)
 
 [node name="Orbital2" parent="Orbital" unique_id=67374871 instance=ExtResource("4_fyhu2")]
+visible = false
 position = Vector2(100, 0)
 timer = 180
 

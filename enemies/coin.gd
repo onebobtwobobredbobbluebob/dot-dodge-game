@@ -32,6 +32,12 @@ func find_spawn():
 	target_position = position + to_center
 
 func _physics_process(delta: float) -> void:
+	if (target_position - position).length() > 1:
+		position = lerp(position, target_position, 1 - pow(0.00005, delta))
+	if GameState.skill_activations[0].activated:
+		var magnet = 300 - target_position.distance_to(GameState.player.position)
+		if magnet > 0:
+			target_position = target_position.move_toward(GameState.player.position, magnet * magnet * delta * 0.05)
 	if alive:
 		timer += delta
 		if timer > 360:
@@ -45,7 +51,8 @@ func _physics_process(delta: float) -> void:
 			if timer > 14:
 				queue_free()
 		scale = Vector2(1, 1) * (1 + cos(timer * 8) * 0.03)
-		position = lerp(position, target_position, 1 - pow(0.00005, delta))
+		#target_position.x += 10
+		print(position.x)
 		if abs(position.x) > (GameState.CENTER.x + 100):
 			#print("dedx")
 			queue_free()
