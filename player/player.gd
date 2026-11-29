@@ -72,4 +72,4 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 
 func laser_shield():
 	$LaserShield.alpha = 1.5
-	$LaserShield.flash = 1
+	$LaserShield.flash = 0.3

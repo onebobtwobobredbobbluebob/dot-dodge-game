@@ -43,8 +43,8 @@ func _physics_process(delta: float) -> void:
 						GameState.player.get_hit(dmg, 0.7, 0.3)
 					else:
 						GameState.player.get_hit(dmg, 0.7, 0)
-					GameState.player.
-					damage_cooldown = 0.2
+					GameState.player.laser_shield()
+					damage_cooldown = 0.07
 					flash = 0.4
 			else:
 				if damage_cooldown < 0:
