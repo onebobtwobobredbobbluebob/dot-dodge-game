@@ -7,7 +7,7 @@ func _ready() -> void:
 	GameState.screen_flash = self
 
 func flash_50():
-	flash = 0.5
+	flash = 0.75
 
 func _physics_process(delta: float) -> void:
 	if disabled == false:

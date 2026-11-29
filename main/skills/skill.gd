@@ -10,6 +10,7 @@ var old_gobal_mouse_pos: Vector2 = Vector2(0, 0)
 var zoom: float = 1
 var skill: Skill = Skill.new()
 var parts: Array[SkillInsidePart]
+var old_activated: bool = false
 
 func _ready() -> void:
 	for i in skill.layout:
@@ -42,3 +43,9 @@ func _process(delta: float) -> void:
 				mouse_down = true
 			i.zoom = zoom
 	skill.activated = activated
+	if old_activated == false and activated == true:
+		GameState.camera.shake += 5
+		for i in parts:
+			i.flash = 0.8
+			GameState.camera.shake += 0.1
+	old_activated = activated

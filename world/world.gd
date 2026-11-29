@@ -35,6 +35,7 @@ func start_game():
 	#goal5 = 15
 
 func _process(delta: float) -> void:
+	$Orbital.position = lerp($Orbital.position, $Player.position, 1 - pow(0.0000000000005, delta))
 	if started:
 		if timer > goal:
 			add_item(ROCKET, round(randf_range(1, 1 + (GameState.timer / 40))))

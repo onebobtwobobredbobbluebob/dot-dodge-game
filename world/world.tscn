@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://dxh0pfwuagmd8" path="res://player/player.tscn" id="1_6xmxd"]
 [ext_resource type="Script" uid="uid://0r6pccma8j73" path="res://world/world.gd" id="1_h5o24"]
 [ext_resource type="Texture2D" uid="uid://dla2crxxa16ku" path="res://assets/background.png" id="2_h5o24"]
+[ext_resource type="PackedScene" uid="uid://dsoq1f0n3ucbr" path="res://player/orbital.tscn" id="4_fyhu2"]
+[ext_resource type="Script" uid="uid://dwiv6f5pyge0n" path="res://world/orbital_outside.gd" id="4_mad0u"]
 [ext_resource type="Script" uid="uid://h538l07d675r" path="res://world/node_2d.gd" id="5_fn3g3"]
 [ext_resource type="PackedScene" uid="uid://dqyugskh0mrhc" path="res://ui/health.tscn" id="5_mmdvd"]
 [ext_resource type="Script" uid="uid://ccwb655suvt2r" path="res://world/coins_count.gd" id="7_fyhu2"]
@@ -22,6 +24,16 @@ texture = ExtResource("2_h5o24")
 [node name="Enemies2" type="Node2D" parent="." unique_id=18314902]
 
 [node name="Player" parent="." unique_id=759726213 instance=ExtResource("1_6xmxd")]
+
+[node name="Orbital" type="Node2D" parent="." unique_id=1251584103]
+script = ExtResource("4_mad0u")
+
+[node name="Orbital" parent="Orbital" unique_id=1761691660 instance=ExtResource("4_fyhu2")]
+position = Vector2(100, 0)
+
+[node name="Orbital2" parent="Orbital" unique_id=67374871 instance=ExtResource("4_fyhu2")]
+position = Vector2(100, 0)
+timer = 180
 
 [node name="Node2D" type="Node2D" parent="." unique_id=824657431]
 script = ExtResource("5_fn3g3")

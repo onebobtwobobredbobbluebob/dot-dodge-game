@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dsoq1f0n3ucbr"]
+
+[ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="1_3d0gy"]
+[ext_resource type="Texture2D" uid="uid://cym4krlwn65do" path="res://assets/skill/skill_notch.png" id="1_l814e"]
+[ext_resource type="Script" uid="uid://b8lodl1rsqplr" path="res://player/orbital.gd" id="1_shlpd"]
+[ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="3_0wjhl"]
+
+[sub_resource type="Gradient" id="Gradient_0wjhl"]
+offsets = PackedFloat32Array(0, 0.3, 0.50625)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.28937727, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_shlpd"]
+offsets = PackedFloat32Array(0, 0.043956045, 0.113553114, 0.7375, 0.94375, 1)
+colors = PackedColorArray(0, 0.078431375, 0.20392157, 1, 0.05490196, 0.21176471, 0.4745098, 1, 0.14622404, 0.86732674, 0.9115511, 1, 0.16470589, 1, 1, 1, 0.09019608, 0.5921569, 0.7058824, 1, 0.05490196, 0.4627451, 0.5019608, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rgyib"]
+radius = 29.0
+
+[node name="Orbital" type="Area2D" unique_id=1761691660]
+script = ExtResource("1_shlpd")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=326118078]
+amount = 150
+texture = ExtResource("1_3d0gy")
+explosiveness = 0.09
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 100.0
+angular_velocity_max = 50.0
+linear_accel_min = -5.0
+linear_accel_max = -1.0
+angle_min = -100.0
+angle_max = 100.0
+scale_amount_min = 3.0
+scale_amount_max = 10.0
+color = Color(1, 1, 1, 0.15686275)
+color_ramp = SubResource("Gradient_0wjhl")
+color_initial_ramp = SubResource("Gradient_shlpd")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=676261190]
+clip_children = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_l814e")
+
+[node name="WhiteOverlay" type="Sprite2D" parent="Sprite2D" unique_id=1047152083]
+modulate = Color(1, 1, 1, 0)
+texture = ExtResource("3_0wjhl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=456426670]
+shape = SubResource("CircleShape2D_rgyib")

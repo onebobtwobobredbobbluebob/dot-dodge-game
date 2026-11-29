@@ -51,6 +51,10 @@ func _physics_process(delta: float) -> void:
 			item.flash = 0.1
 			GameState.camera.shake += shake()
 			delete()
+		if item is Orbital:
+			item.flash = 1.5
+			GameState.camera.shake += shake() * 0.65
+			delete()
 	damage_cooldown -= delta
 	
 	flash = lerp(flash, 0.0, 1 - pow(0.000005, delta))

@@ -50,6 +50,10 @@ func _physics_process(delta: float) -> void:
 			item.flash = 0.1
 			GameState.camera.shake += shake() * 0.75
 			delete()
+		if item is Orbital:
+			item.flash = 1.5
+			GameState.camera.shake += shake() * 0.65
+			delete()
 		
 		
 func delete():
