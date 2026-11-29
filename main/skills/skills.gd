@@ -152,6 +152,12 @@ func _process(delta: float) -> void:
 		#skill_outsides[s].modulate.a = 1
 		if skill_insides[s].modulate.a == 0:
 			skill_insides[s].modulate.a = 0.001
+		if skills[s].unlocked == false:
+			skill_insides[s].visible = false
+			skill_outsides[s].visible = false
+		else:
+			skill_insides[s].visible = true
+			skill_outsides[s].visible = true
 		old_mouse_downs[s] = skill_outsides[s].mouse_down
 		old_inside_mouse_downs[s] = skill_insides[s].mouse_down
 		old_mouse_overs[s] = skill_outsides[s].mouse_over
