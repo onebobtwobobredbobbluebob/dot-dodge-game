@@ -11,6 +11,8 @@ func _physics_process(delta: float) -> void:
 		x = -236
 	else:
 		x = (GameState.player.health / GameState.player.max_health) * 230 + -233
+	
+	$Sprite2D3/HealthInsidesLaser.position.x = min((0.1) * 230 + -233, x)
 
 	$Sprite2D3/HealthHealEffect.position.x += (x - $Sprite2D3/HealthHealEffect.position.x) * 0.05
 	if $Sprite2D3/HealthInsides.position.x > x:

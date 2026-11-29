@@ -18,6 +18,8 @@ func _process(delta: float) -> void:
 	var lerp_time = 0.005
 	if GameState.speed:
 		lerp_time = 0.002
+	if GameState.skill_activations[3].activated:
+		lerp_time *= 20
 	var x = get_global_mouse_position().x
 	var y = get_global_mouse_position().y
 	position.x = lerp(position.x, x, 1 - pow(lerp_time, delta))
@@ -68,7 +70,10 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 			return
 	GameState.camera.shake += screen_shake
 	flash = flash_time
-	health -= damage
+	if GameState.skill_activations[3].activated and damage > 0:
+		health -= damage * 0.5
+	else:
+		health -= damage
 
 func laser_shield():
 	$LaserShield.alpha = 1.5

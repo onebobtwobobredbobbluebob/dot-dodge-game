@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="4_yw30f"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="5_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://bdxxjm2jryhwr" path="res://assets/particle_health.png" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="7_2ieo8"]
 [ext_resource type="Texture2D" uid="uid://u8d8hobii6dr" path="res://assets/skill/skill_notch_outline.png" id="9_8t03j"]
 [ext_resource type="Script" uid="uid://ctxqalbr4bmg2" path="res://player/laser_shield.gd" id="10_2ieo8"]
 
@@ -123,6 +124,14 @@ color_initial_ramp = SubResource("Gradient_qjkh3")
 clip_children = 2
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_rkbax")
+
+[node name="MetalOverlay" type="Sprite2D" parent="Sprite2D" unique_id=909674037]
+modulate = Color(0.65, 0.65, 0.65, 0.78431374)
+position = Vector2(-187.00003, 8.000004)
+scale = Vector2(2.1750002, 1.02)
+texture = ExtResource("5_qjkh3")
+flip_h = true
+script = ExtResource("7_2ieo8")
 
 [node name="WhiteOverlay" type="Sprite2D" parent="Sprite2D" unique_id=629727572]
 modulate = Color(1, 1, 1, 0)
