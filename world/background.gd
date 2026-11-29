@@ -6,5 +6,4 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if GameState.background == 0:
-		texture = backgrounds[GameState.background]
+	texture = backgrounds[GameState.background]
