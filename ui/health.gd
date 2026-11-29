@@ -19,8 +19,14 @@ func _physics_process(delta: float) -> void:
 		if abs(x - $Sprite2D3/HealthHealEffect.position.x) < 7:
 			$Sprite2D3/HealthInsides.position.x += ($Sprite2D3/HealthHealEffect.position.x - $Sprite2D3/HealthInsides.position.x) * 0.1
 	if abs(x - $Sprite2D3/HealthInsides.position.x) < 0.8:
-		$Sprite2D3/HealthFlashEffect.position.x += ($Sprite2D3/HealthInsides.position.x - $Sprite2D3/HealthFlashEffect.position.x) * 0.1
+		$Sprite2D/HealthFlashEffect.position.x += ($Sprite2D3/HealthInsides.position.x - $Sprite2D3/HealthFlashEffect.position.x) * 0.1
 	if x - $Sprite2D3/HealthInsides.position.x > 7:
 		$HealParticles.emitting = true
 	if GameState.player.health > 0:
-		GameState.player.health += (GameState.player.max_health / 100) * delta * 0.5
+		$HealParticles2.emitting = false
+		if GameState.skill_activations[2].activated:
+			GameState.player.health += (GameState.player.max_health / 100) * delta * 1.6
+			if GameState.player.health < GameState.player.max_health:
+				$HealParticles2.emitting = true
+		else:
+			GameState.player.health += (GameState.player.max_health / 100) * delta * 0.5

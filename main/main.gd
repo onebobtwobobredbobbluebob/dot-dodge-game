@@ -64,6 +64,7 @@ func instantiate_shop_item(level: int, max_level: int, icon: int, price: int, pr
 
 func _process(delta: float) -> void:
 	$Paused.visible = false
+	GameState.paused = game_paused
 	GameState.screen_flash.disabled = true
 	if startup:
 		$Startup.visible = true

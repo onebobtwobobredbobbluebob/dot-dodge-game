@@ -14,6 +14,7 @@
 [sub_resource type="Resource" id="Resource_s0ga7"]
 script = ExtResource("2_brkye")
 scale = 0.6
+position = Vector2(646, -186)
 texture = ExtResource("3_nfpqj")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
@@ -21,7 +22,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 1, 0)])
 scale = 0.6
-position = Vector2(446, -186)
+position = Vector2(546, -186)
 texture = ExtResource("4_brkye")
 modulate = Color(1, 0.51, 0.51, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -30,7 +31,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(1, 0, 1)])
 scale = 0.6
-position = Vector2(256, -186)
+position = Vector2(356, -186)
 texture = ExtResource("5_txcsx")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
@@ -38,7 +39,16 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0)])
 scale = 0.6
-position = Vector2(66, -186)
+position = Vector2(166, -186)
+texture = ExtResource("4_brkye")
+modulate = Color(0.5, 0.60833335, 1, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
+[sub_resource type="Resource" id="Resource_txcsx"]
+script = ExtResource("2_brkye")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 0, 1), Vector3(0, 1, 1), Vector3(0, 2, 0)])
+scale = 0.4
+position = Vector2(15, -186)
 texture = ExtResource("4_brkye")
 modulate = Color(0.5, 0.60833335, 1, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -51,7 +61,7 @@ size = Vector2(700, 400)
 
 [node name="Skills" type="Node2D" unique_id=47408911]
 script = ExtResource("1_nfpqj")
-skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet")])
+skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx")])
 
 [node name="SkillNodeOutsides" type="Node2D" parent="." unique_id=537841648]
 

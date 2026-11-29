@@ -14,7 +14,7 @@ offsets = PackedFloat32Array(0, 0.043956045, 0.113553114, 0.7375, 0.94375, 1)
 colors = PackedColorArray(0, 0.078431375, 0.20392157, 1, 0.05490196, 0.21176471, 0.4745098, 1, 0.14622404, 0.86732674, 0.9115511, 1, 0.16470589, 1, 1, 1, 0.09019608, 0.5921569, 0.7058824, 1, 0.05490196, 0.4627451, 0.5019608, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rgyib"]
-radius = 29.0
+radius = 30.0
 
 [node name="Orbital" type="Area2D" unique_id=1761691660]
 script = ExtResource("1_shlpd")

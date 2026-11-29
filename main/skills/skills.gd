@@ -156,7 +156,6 @@ func _process(delta: float) -> void:
 			skill_insides[s].visible = false
 			skill_outsides[s].visible = false
 		else:
-			skill_insides[s].visible = true
 			skill_outsides[s].visible = true
 		old_mouse_downs[s] = skill_outsides[s].mouse_down
 		old_inside_mouse_downs[s] = skill_insides[s].mouse_down

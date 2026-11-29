@@ -1,11 +1,26 @@
 [gd_scene format=3 uid="uid://dxh0pfwuagmd8"]
 
 [ext_resource type="Script" uid="uid://coj1643u2kjr7" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://bjcwyp8g6cu6b" path="res://assets/particle_health_white_a.png" id="2_boad6"]
 [ext_resource type="Texture2D" uid="uid://cjj4biydunsnd" path="res://assets/dot.png" id="2_rkbax"]
 [ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://cep0e1p74qkfb" path="res://player/cpu_particles_2d_3.gd" id="3_rgyib"]
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="4_yw30f"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="5_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://bdxxjm2jryhwr" path="res://assets/particle_health.png" id="6_g6k8r"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g6k8r"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 3
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_g6k8r"]
+offsets = PackedFloat32Array(0, 0.275, 0.3875)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.28937727)
+
+[sub_resource type="Gradient" id="Gradient_tqmet"]
+colors = PackedColorArray(0, 1, 0.35000014, 1, 0.05000007, 1, 0, 1)
 
 [sub_resource type="Gradient" id="Gradient_yw30f"]
 offsets = PackedFloat32Array(0, 0.0882353, 0.3137255)
@@ -37,6 +52,49 @@ radius = 617.5
 
 [node name="Player" type="CharacterBody2D" unique_id=1011571958]
 script = ExtResource("1_rkbax")
+
+[node name="CPUParticles2D4" type="CPUParticles2D" parent="." unique_id=1020655333]
+material = SubResource("CanvasItemMaterial_g6k8r")
+amount = 30
+texture = ExtResource("2_boad6")
+explosiveness = 0.09
+emission_shape = 1
+emission_sphere_radius = 40.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 100.0
+angular_velocity_min = -5.0
+angular_velocity_max = 5.0
+linear_accel_min = -5.0
+linear_accel_max = -1.0
+scale_amount_min = 2.0
+scale_amount_max = 3.0
+color = Color(1, 1, 1, 0.23529412)
+color_ramp = SubResource("Gradient_g6k8r")
+color_initial_ramp = SubResource("Gradient_tqmet")
+script = ExtResource("3_rgyib")
+
+[node name="CPUParticles2D3" type="CPUParticles2D" parent="." unique_id=1304077305]
+amount = 30
+texture = ExtResource("3_g1dw6")
+explosiveness = 0.09
+emission_shape = 1
+emission_sphere_radius = 40.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 100.0
+angular_velocity_max = 50.0
+linear_accel_min = -5.0
+linear_accel_max = -1.0
+angle_min = -100.0
+angle_max = 100.0
+scale_amount_max = 3.0
+color = Color(1, 1, 1, 0.23529412)
+color_ramp = SubResource("Gradient_g6k8r")
+color_initial_ramp = SubResource("Gradient_tqmet")
+script = ExtResource("3_rgyib")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=763621770]
 amount = 100

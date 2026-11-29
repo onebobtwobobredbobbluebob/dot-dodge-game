@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Skill" format=3 uid="uid://dnrpwmwrqp0tl"]
+
+[ext_resource type="Script" uid="uid://dynh1xbkgxp0l" path="res://main/skills/skill_peices.gd" id="1_1ivwu"]
+[ext_resource type="Texture2D" uid="uid://ih1njnjstd1t" path="res://assets/skill/skill_peice_basic_outline_white.png" id="2_uauhc"]
+
+[resource]
+script = ExtResource("1_1ivwu")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0)])
+scale = 0.6
+position = Vector2(66, -186)
+texture = ExtResource("2_uauhc")
+modulate = Color(0.5, 0.60833335, 1, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"

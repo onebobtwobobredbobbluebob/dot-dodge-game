@@ -17,10 +17,12 @@ var rings_unlocked: int = 1
 var skills_tree: Node2D
 var skill_dist: float = 150
 var skill_activations: Array[Skill]
-var background: int = 2
+var background: int = 1
+var paused: bool = false
 
 func _process(delta: float) -> void:
-	timer += delta
+	if not paused:
+		timer += delta
 
 func start_game():
 	timer = 0
