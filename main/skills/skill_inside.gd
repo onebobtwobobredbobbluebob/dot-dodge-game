@@ -20,6 +20,8 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if not(event.pressed == true and mouse_over == false):
 			mouse_down = event.pressed
+			if skill.activated == false:
+				mouse_down = false
 	if event is InputEventMouseMotion:
 		if mouse_down:
 			get_parent().position_offset += (get_global_mouse_position() - old_gobal_mouse_pos) / zoom

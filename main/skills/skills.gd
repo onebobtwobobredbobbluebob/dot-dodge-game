@@ -75,6 +75,7 @@ func _process(delta: float) -> void:
 				skill_insides[s].activated = true
 			else:
 				skill_outsides[s].position = skill_outsides[s].orig_position
+				print("here1")
 				skill_opacities[s] = 1
 				skill_insides[s].visible = true
 				var rel_zoom = $GraphEdit.zoom / skill_outsides[s].scale.x
@@ -133,6 +134,7 @@ func _process(delta: float) -> void:
 					skill_insides[s].activated = true
 				else:
 					skill_outsides[s].position = skill_outsides[s].orig_position
+					print("here2")
 					skill_opacities[s] = 1
 					skill_insides[s].visible = true
 					skill_insides[s].position_offset = (skill_outsides[s].position + $GraphEdit.scroll_offset) / $GraphEdit.zoom + (skill_outsides[s].size / 2 / $GraphEdit.zoom)
@@ -140,13 +142,16 @@ func _process(delta: float) -> void:
 					skill_insides[s].modulate.a = 1 - skill_opacities[s]
 			else:
 				skill_outsides[s].position = skill_outsides[s].orig_position
+				print("here3")
 				skill_opacities[s] = 1
 				skill_insides[s].visible = true
 				skill_insides[s].position_offset = (skill_outsides[s].position + $GraphEdit.scroll_offset) / $GraphEdit.zoom + (skill_outsides[s].size / 2 / $GraphEdit.zoom)
 				skill_outsides[s].modulate.a = skill_opacities[s]
 				skill_insides[s].modulate.a = 1 - skill_opacities[s]
 				
-		
+		#skill_outsides[s].modulate.a = 1
+		if skill_insides[s].modulate.a == 0:
+			skill_insides[s].modulate.a = 0.001
 		old_mouse_downs[s] = skill_outsides[s].mouse_down
 		old_inside_mouse_downs[s] = skill_insides[s].mouse_down
 		old_mouse_overs[s] = skill_outsides[s].mouse_over
