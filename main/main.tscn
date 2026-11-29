@@ -31,11 +31,19 @@
 [ext_resource type="Script" uid="uid://dsmljghk66vjb" path="res://main/coin_thingy.gd" id="15_wpkmi"]
 [ext_resource type="Script" uid="uid://erdluvep1ihh" path="res://main/area_2d.gd" id="16_o0l78"]
 [ext_resource type="Script" uid="uid://g2w1kcpqjpsv" path="res://world/screen_flash.gd" id="17_4hmqs"]
+[ext_resource type="Texture2D" uid="uid://ih1njnjstd1t" path="res://assets/skill/skill_peice_basic_outline_white.png" id="22_o0l78"]
+[ext_resource type="Script" uid="uid://bcdto52c0b8rr" path="res://main/area_2d2.gd" id="22_wpvt5"]
+[ext_resource type="Texture2D" uid="uid://02ok8drjgmux" path="res://assets/skills_info.png" id="24_amlcg"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_d5n2w"]
-radius = 70.00564
+[sub_resource type="CircleShape2D" id="CircleShape2D_20you"]
+radius = 68.509224
 
 [sub_resource type="Theme" id="Theme_4hmqs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5n2w"]
+radius = 11.0
+
+[sub_resource type="SystemFont" id="SystemFont_wpvt5"]
 
 [sub_resource type="Gradient" id="Gradient_d5n2w"]
 offsets = PackedFloat32Array(0, 0.20103092, 1)
@@ -194,8 +202,8 @@ texture = ExtResource("2_grrlh")
 [node name="Area2D" type="Area2D" parent="Shop/Sprite2D6" unique_id=1730590534]
 script = ExtResource("16_o0l78")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Shop/Sprite2D6/Area2D" unique_id=603613424]
-shape = SubResource("CircleShape2D_d5n2w")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Shop/Sprite2D6/Area2D" unique_id=20017931]
+shape = SubResource("CircleShape2D_20you")
 
 [node name="Label2" type="Label" parent="Shop" unique_id=1879118960]
 offset_left = -613.0
@@ -206,6 +214,7 @@ theme_override_font_sizes/font_size = 40
 text = "welcome!!!"
 
 [node name="Label" type="Label" parent="Shop" unique_id=1582027453]
+visible = false
 modulate = Color(1, 1, 1, 0.3529412)
 z_index = 5
 offset_left = -87.86946
@@ -283,6 +292,35 @@ text = "exit shop"
 
 [node name="Skills" parent="Shop" unique_id=47408911 instance=ExtResource("11_jofbb")]
 position = Vector2(-122, -76)
+
+[node name="Area2D" type="Area2D" parent="Shop" unique_id=2068753755]
+position = Vector2(590, -250)
+script = ExtResource("22_wpvt5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shop/Area2D" unique_id=444377322]
+shape = SubResource("CircleShape2D_d5n2w")
+
+[node name="Sprite2D" type="Sprite2D" parent="Shop/Area2D" unique_id=1185598611]
+modulate = Color(0.71, 0.71, 0.71, 1)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("22_o0l78")
+
+[node name="Label" type="Label" parent="Shop/Area2D" unique_id=1527995219]
+offset_left = -3.0
+offset_top = -15.0
+offset_right = 40.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.21, 0.21, 0.21, 1)
+theme_override_fonts/font = SubResource("SystemFont_wpvt5")
+theme_override_font_sizes/font_size = 20
+text = "i"
+
+[node name="Sprite2D2" type="Sprite2D" parent="Shop/Area2D" unique_id=87920548]
+modulate = Color(1, 1, 1, 0.9607843)
+z_index = 40
+position = Vector2(-412, 313.49997)
+scale = Vector2(0.99753094, 1.0083333)
+texture = ExtResource("24_amlcg")
 
 [node name="Title" type="Node2D" parent="." unique_id=1377823758]
 visible = false
