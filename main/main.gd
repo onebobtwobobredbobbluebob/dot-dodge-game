@@ -116,6 +116,7 @@ func in_main_menu():
 
 
 func start_game():
+	GameState.background = (GameState.background + 1) % 4
 	start_main_menu()
 	startup = false
 	game_paused = false
