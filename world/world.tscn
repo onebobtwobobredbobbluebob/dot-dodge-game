@@ -2,7 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://dxh0pfwuagmd8" path="res://player/player.tscn" id="1_6xmxd"]
 [ext_resource type="Script" uid="uid://0r6pccma8j73" path="res://world/world.gd" id="1_h5o24"]
-[ext_resource type="Texture2D" uid="uid://dla2crxxa16ku" path="res://assets/background.png" id="2_h5o24"]
+[ext_resource type="Texture2D" uid="uid://dla2crxxa16ku" path="res://assets/backgrounds/background.png" id="2_h5o24"]
+[ext_resource type="Script" uid="uid://5e4at2nbj4m4" path="res://world/background.gd" id="3_mad0u"]
 [ext_resource type="PackedScene" uid="uid://dsoq1f0n3ucbr" path="res://player/orbital.tscn" id="4_fyhu2"]
 [ext_resource type="Script" uid="uid://dwiv6f5pyge0n" path="res://world/orbital_outside.gd" id="4_mad0u"]
 [ext_resource type="Script" uid="uid://h538l07d675r" path="res://world/node_2d.gd" id="5_fn3g3"]
@@ -16,8 +17,9 @@
 script = ExtResource("1_h5o24")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1960123608]
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("2_h5o24")
+script = ExtResource("3_mad0u")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=565335497]
 

@@ -1,11 +1,10 @@
 extends Sprite2D
 
+var backgrounds: Array[Texture2D] = [load("res://assets/backgrounds/background.png"), load("res://assets/backgrounds/outdoors.png"), load("res://assets/backgrounds/antique.png"), load("res://assets/backgrounds/spooky.png")]
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
 	pass
+
+func _process(delta: float) -> void:
+	if GameState.background == 0:
+		texture = backgrounds[GameState.background]

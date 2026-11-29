@@ -51,17 +51,20 @@ texture = ExtResource("7_w2jlv")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1951337750]
 shape = SubResource("CircleShape2D_d5n2w")
 
-[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1065808614]
+[node name="Node2D" type="Node2D" parent="." unique_id=995409542]
+modulate = Color(1, 1, 1, 0.5764706)
+
+[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=1065808614]
 position = Vector2(0, -10)
 scale = Vector2(0.061068702, 0.061068702)
 texture = ExtResource("8_0prww")
 
-[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=42730191]
+[node name="Sprite2D5" type="Sprite2D" parent="Node2D" unique_id=42730191]
 position = Vector2(-9, 5)
 scale = Vector2(0.061068702, 0.061068702)
 texture = ExtResource("8_0prww")
 
-[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=1173134636]
+[node name="Sprite2D6" type="Sprite2D" parent="Node2D" unique_id=1173134636]
 position = Vector2(9, 5)
 scale = Vector2(0.061068702, 0.061068702)
 texture = ExtResource("8_0prww")
