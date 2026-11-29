@@ -5,17 +5,20 @@ const SAW = preload("uid://hvx68dliwpai")
 const HEAL = preload("uid://bb25hrqjtx7yw")
 const LASER = preload("uid://d1ulw7nutlcgd")
 const COIN = preload("uid://dbi12jt85ok7w")
+const NEW_SKILL = preload("uid://b2inx1i6e3m4h")
 
 var timer: float = 0
 var timer2: float = 0
 var timer3: float = 0
 var timer4: float = 0
 var timer5: float = 0
+var timer6: float = 0
 var goal: float = 4
 var goal2: float = 30
 var goal3: float = 22
 var goal4: float = 55
 var goal5: float = 15
+var goal6: float = 0
 var started = true
 
 func _ready() -> void:
@@ -61,12 +64,18 @@ func _process(delta: float) -> void:
 			add_item(COIN, min(round(randf_range(1, max(1 + ((GameState.timer - 40) / 50), 1))), 3))
 			goal5 = randf_range(max(25 / (1 + (GameState.timer / 60)), 6), max(30 / (1 + ((GameState.timer - 60) / 80)), 10))
 			timer5 = 0
+			
+		if timer6 > goal6:
+			add_item(NEW_SKILL, 1)
+			goal6 = randf_range(70, 120)
+			timer5 = 0
 
 		timer += delta
 		timer2 += delta
 		timer3 += delta
 		timer4 += delta
 		timer5 += delta
+		timer6 += delta
 		
 
 func add_item(ITEM: PackedScene, amount: int):
