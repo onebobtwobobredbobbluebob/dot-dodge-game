@@ -35,13 +35,25 @@ func _physics_process(delta: float) -> void:
 		$Sprite2D.frame = 0
 		modulate.a = 1
 		if get_overlapping_bodies().has(GameState.player):
-			if damage_cooldown < 0:
-				if GameState.camera.shake < 30:
-					GameState.player.get_hit(3, 0.7, 3)
-				else:
-					GameState.player.get_hit(3, 0.7, 0)
-				damage_cooldown = 0.014
-				flash = 0.4
+			var dmg = 3
+			if GameState.skill_activations[1].activated and (GameState.player.health / GameState.player.max_health) < 0.1:
+				dmg = 0
+				if damage_cooldown < 0:
+					if GameState.camera.shake < 30:
+						GameState.player.get_hit(dmg, 0.7, 0.3)
+					else:
+						GameState.player.get_hit(dmg, 0.7, 0)
+					GameState.player.
+					damage_cooldown = 0.2
+					flash = 0.4
+			else:
+				if damage_cooldown < 0:
+					if GameState.camera.shake < 30:
+						GameState.player.get_hit(dmg, 0.7, 3)
+					else:
+						GameState.player.get_hit(dmg, 0.7, 0)
+					damage_cooldown = 0.014
+					flash = 0.4
 		damage_cooldown -= delta
 	else:
 		if $Sprite2D.frame == 0:

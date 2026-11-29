@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="4_yw30f"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="5_qjkh3"]
 [ext_resource type="Texture2D" uid="uid://bdxxjm2jryhwr" path="res://assets/particle_health.png" id="6_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://u8d8hobii6dr" path="res://assets/skill/skill_notch_outline.png" id="9_8t03j"]
+[ext_resource type="Script" uid="uid://ctxqalbr4bmg2" path="res://player/laser_shield.gd" id="10_2ieo8"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g6k8r"]
 particles_animation = true
@@ -177,3 +179,15 @@ anim_offset_max = 1.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=586187029]
 scale = Vector2(0.06153846, 0.06153846)
 shape = SubResource("CircleShape2D_d5n2w")
+
+[node name="LaserShield" type="Sprite2D" parent="." unique_id=316223648]
+self_modulate = Color(8.715504, 0, 0, 1)
+clip_children = 2
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_8t03j")
+script = ExtResource("10_2ieo8")
+
+[node name="WhiteOverlay" type="Sprite2D" parent="LaserShield" unique_id=399027163]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("4_yw30f")

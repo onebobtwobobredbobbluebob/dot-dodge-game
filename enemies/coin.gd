@@ -32,7 +32,7 @@ func find_spawn():
 	target_position = position + to_center
 
 func _physics_process(delta: float) -> void:
-	print("still here")
+	#print("still here")
 	if (target_position - position).length() > 1:
 		position = lerp(position, target_position, 1 - pow(0.00005, delta))
 	if GameState.skill_activations[0].activated:

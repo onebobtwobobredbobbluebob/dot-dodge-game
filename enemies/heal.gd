@@ -32,12 +32,17 @@ func find_spawn():
 	target_position = position + to_center
 
 func _physics_process(delta: float) -> void:
+	if (target_position - position).length() > 1:
+		position = lerp(position, target_position, 1 - pow(0.00005, delta))
+	if GameState.skill_activations[5].activated:
+		var magnet = 250 - target_position.distance_to(GameState.player.position)
+		if magnet > 0:
+			target_position = target_position.move_toward(GameState.player.position, magnet * magnet * delta * 0.05)
 	if alive:
 		timer += delta
 		if timer > 360:
 			timer = fmod(timer, 360)
 		scale = Vector2(1, 1) * (1 + cos(timer * 8) * 0.03)
-		position = lerp(position, target_position, 1 - pow(0.00005, delta))
 		if abs(position.x) > (GameState.CENTER.x + 100):
 			#print("dedx")
 			queue_free()
@@ -60,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		modulate.a -= delta * 5
 		scale += Vector2(1, 1) * delta
-		if $Sprite2D.self_modulate.a <= 0:
+		if modulate.a <= 0:
 			queue_free()
 
 

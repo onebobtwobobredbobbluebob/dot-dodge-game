@@ -69,3 +69,7 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 	GameState.camera.shake += screen_shake
 	flash = flash_time
 	health -= damage
+
+func laser_shield():
+	$LaserShield.alpha = 1.5
+	$LaserShield.flash = 1
