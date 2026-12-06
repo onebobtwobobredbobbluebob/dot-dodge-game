@@ -6,13 +6,15 @@
 [ext_resource type="Script" uid="uid://dvg3d46tyio7" path="res://main/skills/graph_edit.gd" id="3_2s2w8"]
 [ext_resource type="Texture2D" uid="uid://cjj4biydunsnd" path="res://assets/dot.png" id="3_83h37"]
 [ext_resource type="Texture2D" uid="uid://ih1njnjstd1t" path="res://assets/skill/skill_peice_basic_outline_white.png" id="4_brkye"]
+[ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="5_pwtyx"]
 [ext_resource type="Texture2D" uid="uid://cs15gi5rpyhj6" path="res://assets/costume2.svg" id="5_tqmet"]
 [ext_resource type="Texture2D" uid="uid://b5w6lftc3h5ff" path="res://assets/skill/skill_peice_health_placeholder_basic_outline.png" id="5_txcsx"]
+[ext_resource type="Script" uid="uid://cj4mm0nbslb6g" path="res://main/skills/skill_board.gd" id="6_txcsx"]
 [ext_resource type="Script" uid="uid://b6uysxvn0akqb" path="res://main/skills/mouse_detect.gd" id="9_brkye"]
 
 [sub_resource type="Resource" id="Resource_s0ga7"]
 script = ExtResource("2_brkye")
-scale = 0.6
+scale = 0.3
 position = Vector2(606, -186)
 texture = ExtResource("4_brkye")
 modulate = Color(0.76, 0.69717336, 0.2888, 1)
@@ -21,7 +23,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_nfpqj"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 1, 0)])
-scale = 0.6
+scale = 0.3
 position = Vector2(506, -186)
 texture = ExtResource("4_brkye")
 modulate = Color(1, 0.51, 0.51, 1)
@@ -30,7 +32,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_rtfep"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(1, 0, 1)])
-scale = 0.6
+scale = 0.3
 position = Vector2(316, -186)
 texture = ExtResource("5_txcsx")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -38,8 +40,8 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_tqmet"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0)])
-scale = 0.6
-position = Vector2(126, -186)
+scale = 0.3
+position = Vector2(127.85, -183.607)
 texture = ExtResource("4_brkye")
 modulate = Color(0.5913, 0.62135166, 0.73, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -47,15 +49,15 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_txcsx"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 0, 1), Vector3(0, 1, 1), Vector3(0, 2, 0)])
-scale = 0.4
-position = Vector2(-25, -186)
+scale = 0.3
+position = Vector2(37.85, -183.607)
 texture = ExtResource("4_brkye")
 modulate = Color(0.3441, 0.77376, 0.93, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="Resource" id="Resource_brkye"]
 script = ExtResource("2_brkye")
-scale = 0.6
+scale = 0.3
 position = Vector2(651, -108.058)
 texture = ExtResource("4_brkye")
 modulate = Color(0.56, 1, 0.56, 1)
@@ -70,6 +72,16 @@ size = Vector2(700, 400)
 [node name="Skills" type="Node2D" unique_id=47408911]
 script = ExtResource("1_nfpqj")
 skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye")])
+
+[node name="SkillBoard" type="Sprite2D" parent="." unique_id=303257634]
+position = Vector2(349.99997, -105.500015)
+scale = Vector2(3.8888888, 1.0055555)
+texture = ExtResource("5_pwtyx")
+
+[node name="SkillBoardNotches" type="Node2D" parent="." unique_id=88217528]
+position = Vector2(349.99997, -105.500015)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("6_txcsx")
 
 [node name="SkillNodeOutsides" type="Node2D" parent="." unique_id=537841648]
 

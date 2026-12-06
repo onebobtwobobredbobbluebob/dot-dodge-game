@@ -68,7 +68,7 @@ func _process(delta: float) -> void:
 		if timer6 > goal6:
 			add_item(NEW_SKILL, 1)
 			goal6 = randf_range(70, 120)
-			timer5 = 0
+			timer6 = 0
 
 		timer += delta
 		timer2 += delta

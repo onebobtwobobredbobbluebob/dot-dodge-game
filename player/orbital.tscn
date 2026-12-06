@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dsoq1f0n3ucbr"]
 
 [ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="1_3d0gy"]
-[ext_resource type="Texture2D" uid="uid://cym4krlwn65do" path="res://assets/skill/skill_notch.png" id="1_l814e"]
 [ext_resource type="Script" uid="uid://b8lodl1rsqplr" path="res://player/orbital.gd" id="1_shlpd"]
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="3_0wjhl"]
+[ext_resource type="Texture2D" uid="uid://cguh2hm6xro3d" path="res://assets/orbital.png" id="3_dmq4a"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="4_njaaf"]
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="5_dmq4a"]
 
@@ -45,7 +45,7 @@ color_initial_ramp = SubResource("Gradient_shlpd")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=676261190]
 clip_children = 2
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_l814e")
+texture = ExtResource("3_dmq4a")
 
 [node name="MetalOverlay" type="Sprite2D" parent="Sprite2D" unique_id=36461696]
 modulate = Color(0.65, 0.65, 0.65, 0.78431374)
