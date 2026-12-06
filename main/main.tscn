@@ -31,6 +31,7 @@
 [ext_resource type="Script" uid="uid://dsmljghk66vjb" path="res://main/coin_thingy.gd" id="15_wpkmi"]
 [ext_resource type="Script" uid="uid://erdluvep1ihh" path="res://main/area_2d.gd" id="16_o0l78"]
 [ext_resource type="Script" uid="uid://g2w1kcpqjpsv" path="res://world/screen_flash.gd" id="17_4hmqs"]
+[ext_resource type="Texture2D" uid="uid://d1fqq1gu0yvp6" path="res://assets/back_button.png" id="21_amlcg"]
 [ext_resource type="Texture2D" uid="uid://ih1njnjstd1t" path="res://assets/skill/skill_peice_basic_outline_white.png" id="22_o0l78"]
 [ext_resource type="Script" uid="uid://bcdto52c0b8rr" path="res://main/area_2d2.gd" id="22_wpvt5"]
 [ext_resource type="Texture2D" uid="uid://02ok8drjgmux" path="res://assets/skills_info.png" id="24_amlcg"]
@@ -143,6 +144,7 @@ offset_bottom = -300.0
 text = "back"
 
 [node name="NewSkill" type="Node2D" parent="." unique_id=2129389635]
+visible = false
 
 [node name="LeaderBoard" type="Node2D" parent="." unique_id=1615649707]
 visible = false
@@ -282,13 +284,13 @@ position = Vector2(-449, -265)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("9_bsumw")
 
-[node name="GoBack" type="MenuButton" parent="Shop" unique_id=1368999381]
-offset_left = 482.0
+[node name="GoBack" type="TextureButton" parent="Shop" unique_id=757935404]
+offset_left = 561.0
 offset_top = -347.0
-offset_right = 622.0
-offset_bottom = -297.0
-theme_override_font_sizes/font_size = 30
-text = "exit shop"
+offset_right = 685.0
+offset_bottom = -223.0
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("21_amlcg")
 
 [node name="Skills" parent="Shop" unique_id=47408911 instance=ExtResource("11_jofbb")]
 position = Vector2(-122, -76)
@@ -321,6 +323,18 @@ z_index = 40
 position = Vector2(-412, 313.49997)
 scale = Vector2(0.99753094, 1.0083333)
 texture = ExtResource("24_amlcg")
+
+[node name="Book" type="Node2D" parent="." unique_id=681358064]
+visible = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Book" unique_id=741008242]
+position = Vector2(1.5, -1.5)
+scale = Vector2(6.705556, 3.527778)
+texture = ExtResource("2_grrlh")
+
+[node name="TextureButton" type="TextureButton" parent="Book" unique_id=1582689466]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Title" type="Node2D" parent="." unique_id=1377823758]
 visible = false
@@ -399,7 +413,7 @@ frame_progress = 0.8440949
 
 [node name="ScreenFlash" type="Sprite2D" parent="CanvasLayer" unique_id=1894972023]
 modulate = Color(1, 1, 1, 0)
-position = Vector2(39, 24)
+position = Vector2(2, -3)
 scale = Vector2(14.138889, 8.216667)
 texture = ExtResource("2_grrlh")
 script = ExtResource("17_4hmqs")

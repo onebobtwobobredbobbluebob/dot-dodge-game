@@ -9,7 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="5_pwtyx"]
 [ext_resource type="Texture2D" uid="uid://cs15gi5rpyhj6" path="res://assets/costume2.svg" id="5_tqmet"]
 [ext_resource type="Texture2D" uid="uid://b5w6lftc3h5ff" path="res://assets/skill/skill_peice_health_placeholder_basic_outline.png" id="5_txcsx"]
+[ext_resource type="Texture2D" uid="uid://jm16q36bwvbk" path="res://assets/book.png" id="6_pwtyx"]
 [ext_resource type="Script" uid="uid://cj4mm0nbslb6g" path="res://main/skills/skill_board.gd" id="6_txcsx"]
+[ext_resource type="BitMap" uid="uid://b7ods737nw8qo" path="res://assets/book_alpha.png" id="7_oblg6"]
+[ext_resource type="Script" uid="uid://57lb4gheycnd" path="res://main/texture_button.gd" id="8_oblg6"]
 [ext_resource type="Script" uid="uid://b6uysxvn0akqb" path="res://main/skills/mouse_detect.gd" id="9_brkye"]
 
 [sub_resource type="Resource" id="Resource_s0ga7"]
@@ -74,9 +77,23 @@ script = ExtResource("1_nfpqj")
 skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye")])
 
 [node name="SkillBoard" type="Sprite2D" parent="." unique_id=303257634]
+self_modulate = Color(1, 1, 1, 0)
 position = Vector2(349.99997, -105.500015)
 scale = Vector2(3.8888888, 1.0055555)
 texture = ExtResource("5_pwtyx")
+
+[node name="Book" type="TextureButton" parent="." unique_id=1409659004]
+offset_left = 509.0
+offset_top = -273.0
+offset_right = 803.0
+offset_bottom = 21.0
+scale = Vector2(0.45, 0.45)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("6_pwtyx")
+texture_click_mask = ExtResource("7_oblg6")
+script = ExtResource("8_oblg6")
+normal_scale = 0.45
+hovered_multiplier = 1.111
 
 [node name="SkillBoardNotches" type="Node2D" parent="." unique_id=88217528]
 position = Vector2(349.99997, -105.500015)

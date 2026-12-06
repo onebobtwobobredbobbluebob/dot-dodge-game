@@ -12,7 +12,10 @@ var old_mouse_overs: Array[bool]
 var skill_outsides: Array[SkillNodeOutside]
 var skill_insides: Array[SkillNodeInside]
 
+signal book_opened
+
 func _ready() -> void:
+	$Book.pressed.connect(book_pressed)
 	for i in skills:
 		var skill_inside = SKILL.instantiate()
 		skill_inside.skill = i
@@ -160,3 +163,6 @@ func _process(delta: float) -> void:
 		old_mouse_downs[s] = skill_outsides[s].mouse_down
 		old_inside_mouse_downs[s] = skill_insides[s].mouse_down
 		old_mouse_overs[s] = skill_outsides[s].mouse_over
+
+func book_pressed():
+	emit_signal("book_opened")

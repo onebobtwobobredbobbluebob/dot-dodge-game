@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://b7ods737nw8qo"
+path="res://.godot/imported/book_alpha.png-09c34b9362c323ddffc232e2c3089345.res"
+
+[deps]
+
+source_file="res://assets/book_alpha.png"
+dest_files=["res://.godot/imported/book_alpha.png-09c34b9362c323ddffc232e2c3089345.res"]
+
+[params]
+
+create_from=1
+threshold=0.5
