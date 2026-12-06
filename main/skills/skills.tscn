@@ -15,7 +15,7 @@
 [sub_resource type="Resource" id="Resource_s0ga7"]
 script = ExtResource("2_brkye")
 scale = 0.3
-position = Vector2(606, -186)
+position = Vector2(127.85, -105.664)
 texture = ExtResource("4_brkye")
 modulate = Color(0.76, 0.69717336, 0.2888, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -24,7 +24,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 1, 0)])
 scale = 0.3
-position = Vector2(506, -186)
+position = Vector2(150.35, -144.636)
 texture = ExtResource("4_brkye")
 modulate = Color(1, 0.51, 0.51, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
@@ -33,7 +33,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(1, 0, 1)])
 scale = 0.3
-position = Vector2(316, -186)
+position = Vector2(217.85, -183.607)
 texture = ExtResource("5_txcsx")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
@@ -58,7 +58,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_brkye"]
 script = ExtResource("2_brkye")
 scale = 0.3
-position = Vector2(651, -108.058)
+position = Vector2(60.35, -144.636)
 texture = ExtResource("4_brkye")
 modulate = Color(0.56, 1, 0.56, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
