@@ -136,12 +136,15 @@ anyways ill work on this game a lot more next week so itll be better i hope
 
                                                                                                    press L for leaderboard"
 
-[node name="Button" type="MenuButton" parent="Ded" unique_id=789318705]
-offset_left = -624.0
-offset_top = -331.0
-offset_right = -579.0
-offset_bottom = -300.0
-text = "back"
+[node name="Button" type="TextureButton" parent="Ded" unique_id=591573490]
+offset_left = -654.0
+offset_top = -356.0
+offset_right = -530.0
+offset_bottom = -232.0
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("21_amlcg")
+script = ExtResource("8_bsumw")
 
 [node name="NewSkill" type="Node2D" parent="." unique_id=2129389635]
 visible = false
@@ -183,6 +186,7 @@ emoji_menu_enabled = false
 script = ExtResource("4_3wy1v")
 
 [node name="Shop" type="Node2D" parent="." unique_id=228098193]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Shop" unique_id=1600531752]
 modulate = Color(0.29234004, 0.17390001, 0.47, 1)
@@ -285,12 +289,14 @@ scale = Vector2(0.2, 0.2)
 texture = ExtResource("9_bsumw")
 
 [node name="GoBack" type="TextureButton" parent="Shop" unique_id=757935404]
-offset_left = 561.0
-offset_top = -347.0
-offset_right = 685.0
-offset_bottom = -223.0
+offset_left = 531.0
+offset_top = -376.0
+offset_right = 655.0
+offset_bottom = -252.0
 scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 texture_normal = ExtResource("21_amlcg")
+script = ExtResource("8_bsumw")
 
 [node name="Skills" parent="Shop" unique_id=47408911 instance=ExtResource("11_jofbb")]
 position = Vector2(-122, -76)
@@ -325,7 +331,6 @@ scale = Vector2(0.99753094, 1.0083333)
 texture = ExtResource("24_amlcg")
 
 [node name="Book" type="Node2D" parent="." unique_id=681358064]
-visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Book" unique_id=741008242]
 position = Vector2(1.5, -1.5)
@@ -335,6 +340,16 @@ texture = ExtResource("2_grrlh")
 [node name="TextureButton" type="TextureButton" parent="Book" unique_id=1582689466]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="GoBack" type="TextureButton" parent="Book" unique_id=1730328487]
+offset_left = -610.0
+offset_top = -333.0
+offset_right = -486.0
+offset_bottom = -209.0
+scale = Vector2(0.5, 0.5)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("21_amlcg")
+script = ExtResource("8_bsumw")
 
 [node name="Title" type="Node2D" parent="." unique_id=1377823758]
 visible = false
