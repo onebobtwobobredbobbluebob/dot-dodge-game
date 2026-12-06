@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://8358sjvwhetm" path="res://ui/health_insides_laser.gd" id="7_du5ao"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="8_2n7ww"]
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="9_qgbw2"]
+[ext_resource type="Texture2D" uid="uid://do28hew4vjxt0" path="res://assets/health_bar_fillings_temp.png" id="12_s4co4"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_20you"]
 particles_animation = true
@@ -111,6 +112,111 @@ color_initial_ramp = SubResource("Gradient_nmrkx")
 anim_offset_max = 1.0
 
 [node name="HealParticles" type="CPUParticles2D" parent="." unique_id=1091411681]
+light_mask = 257
+material = SubResource("CanvasItemMaterial_20you")
+position = Vector2(0, 6)
+emitting = false
+amount = 10
+texture = ExtResource("7_2lrnv")
+one_shot = true
+explosiveness = 0.5
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(108, 20)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, -50)
+initial_velocity_max = 10.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 20.0
+linear_accel_max = 50.0
+color = Color(1, 1, 1, 0.6431373)
+color_ramp = SubResource("Gradient_1vldf")
+color_initial_ramp = SubResource("Gradient_6ituw")
+anim_offset_max = 1.0
+
+[node name="TempBar" type="Node2D" parent="." unique_id=963899216]
+position = Vector2(0, -50)
+
+[node name="Sprite2D3" type="Sprite2D" parent="TempBar" unique_id=706761043]
+clip_children = 2
+texture = ExtResource("2_u6yb3")
+
+[node name="HealthFlashEffect" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1524532131]
+modulate = Color(0.76, 0.81200004, 1, 0.93333334)
+position = Vector2(-236, 0)
+texture = ExtResource("3_u6yb3")
+
+[node name="HealthHealEffect" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=56205545]
+visible = false
+modulate = Color(0.9943333, 1, 0.65999997, 0.93333334)
+position = Vector2(-3, 0)
+texture = ExtResource("3_u6yb3")
+
+[node name="HealthInsides" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=894853996]
+position = Vector2(-149, 0)
+texture = ExtResource("12_s4co4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1905874647]
+visible = false
+texture = ExtResource("4_nmrkx")
+
+[node name="HealthInsidesLaser" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1162865554]
+visible = false
+modulate = Color(1, 1, 1, 0.5882353)
+position = Vector2(-210, 0)
+texture = ExtResource("6_nmrkx")
+script = ExtResource("7_du5ao")
+
+[node name="Sprite2D3" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=789398662]
+visible = false
+modulate = Color(0.43, 0.43, 0.43, 0.54901963)
+position = Vector2(-335, 7.703124)
+scale = Vector2(4.215966, 0.45351568)
+texture = ExtResource("8_2n7ww")
+flip_h = true
+script = ExtResource("9_qgbw2")
+
+[node name="Sprite2D" type="Sprite2D" parent="TempBar" unique_id=976033017]
+clip_children = 2
+texture = ExtResource("5_du5ao")
+
+[node name="Sprite2D2" type="Sprite2D" parent="TempBar/Sprite2D" unique_id=1315657583]
+visible = false
+modulate = Color(0.65, 0.65, 0.65, 0.78431374)
+position = Vector2(-335, 7.703124)
+scale = Vector2(4.215966, 0.45351568)
+texture = ExtResource("8_2n7ww")
+flip_h = true
+script = ExtResource("9_qgbw2")
+
+[node name="HealParticles2" type="CPUParticles2D" parent="TempBar" unique_id=1143879180]
+light_mask = 257
+material = SubResource("CanvasItemMaterial_20you")
+position = Vector2(0, 12)
+emitting = false
+amount = 2
+texture = SubResource("CompressedTexture2D_2lrnv")
+lifetime = 2.0
+explosiveness = 0.25
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(108, 20)
+direction = Vector2(0, 1)
+spread = 180.0
+gravity = Vector2(0, -50)
+initial_velocity_max = 10.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = 20.0
+linear_accel_max = 50.0
+color = Color(1, 1, 1, 0.6431373)
+color_ramp = SubResource("Gradient_2lrnv")
+color_initial_ramp = SubResource("Gradient_nmrkx")
+anim_offset_max = 1.0
+
+[node name="HealParticles" type="CPUParticles2D" parent="TempBar" unique_id=1073459086]
 light_mask = 257
 material = SubResource("CanvasItemMaterial_20you")
 position = Vector2(0, 6)

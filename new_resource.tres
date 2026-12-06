@@ -5,9 +5,8 @@
 
 [resource]
 script = ExtResource("1_1ivwu")
-layout = Array[Vector3]([Vector3(0, 1, 0)])
-scale = 0.6
+scale = 0.3
 position = Vector2(646, -186)
 texture = ExtResource("2_uauhc")
-modulate = Color(0.30599996, 0.9, 0.30599996, 1)
+modulate = Color(1, 0.6686303, 0.5496489, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"

@@ -72,7 +72,7 @@ layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0), V
 scale = 0.3
 position = Vector2(15.35, -66.693)
 texture = ExtResource("4_brkye")
-modulate = Color(0.5426666, 0.51, 1, 1)
+modulate = Color(1, 0.53333336, 0, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2s2w8"]
