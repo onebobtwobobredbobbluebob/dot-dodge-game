@@ -66,6 +66,15 @@ texture = ExtResource("4_brkye")
 modulate = Color(0.56, 1, 0.56, 1)
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
+[sub_resource type="Resource" id="Resource_oblg6"]
+script = ExtResource("2_brkye")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0), Vector3(3, 0, 0), Vector3(4, 0, 0)])
+scale = 0.3
+position = Vector2(15.35, -66.693)
+texture = ExtResource("4_brkye")
+modulate = Color(0.5426666, 0.51, 1, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2s2w8"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
@@ -74,7 +83,7 @@ size = Vector2(700, 400)
 
 [node name="Skills" type="Node2D" unique_id=47408911]
 script = ExtResource("1_nfpqj")
-skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye")])
+skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye"), SubResource("Resource_oblg6")])
 
 [node name="SkillBoard" type="Sprite2D" parent="." unique_id=303257634]
 self_modulate = Color(1, 1, 1, 0)
