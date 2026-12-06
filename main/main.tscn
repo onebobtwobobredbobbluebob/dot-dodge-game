@@ -40,6 +40,14 @@
 [ext_resource type="Script" uid="uid://ci37sw6ti6jl1" path="res://main/go_back.gd" id="27_ue0mw"]
 [ext_resource type="Script" uid="uid://qi3noh5q5akh" path="res://main/book.gd" id="27_yjufm"]
 [ext_resource type="Texture2D" uid="uid://ck7svyrxldgl4" path="res://assets/prev_button.png" id="28_d7rgo"]
+[ext_resource type="Script" uid="uid://q2w30px74ayi" path="res://main/pages.gd" id="29_c5cfd"]
+[ext_resource type="Texture2D" uid="uid://d1v5hw7nuisy" path="res://assets/shop/1.png" id="30_v40no"]
+[ext_resource type="Texture2D" uid="uid://c0vpcyixwwhjq" path="res://assets/shop/2.png" id="31_omb8t"]
+[ext_resource type="Texture2D" uid="uid://bmtx5rveln82v" path="res://assets/shop/3.png" id="32_k5bb4"]
+[ext_resource type="Texture2D" uid="uid://clrdoelsr4n6s" path="res://assets/shop/4.png" id="33_028el"]
+[ext_resource type="Texture2D" uid="uid://cqm0oupifsqej" path="res://assets/shop/5.png" id="34_yyc07"]
+[ext_resource type="Texture2D" uid="uid://b8e0k1dl44pb3" path="res://assets/shop/6.png" id="35_3le5t"]
+[ext_resource type="Script" uid="uid://b2efubcewpkhh" path="res://main/page_text.gd" id="36_v40no"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_20you"]
 radius = 68.509224
@@ -193,6 +201,7 @@ emoji_menu_enabled = false
 script = ExtResource("4_3wy1v")
 
 [node name="Shop" type="Node2D" parent="." unique_id=228098193]
+visible = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Shop" unique_id=1600531752]
 modulate = Color(0.29234004, 0.17390001, 0.47, 1)
@@ -338,7 +347,6 @@ scale = Vector2(0.99753094, 1.0083333)
 texture = ExtResource("24_amlcg")
 
 [node name="Book" type="Node2D" parent="." unique_id=681358064]
-visible = false
 script = ExtResource("27_yjufm")
 
 [node name="BookArt" type="Sprite2D" parent="Book" unique_id=741008242]
@@ -347,8 +355,148 @@ texture = ExtResource("27_d7rgo")
 
 [node name="Pages" type="AnimatedSprite2D" parent="Book/BookArt" unique_id=1735621396]
 position = Vector2(-259.5, -51.500008)
-scale = Vector2(0.5490741, 0.6070834)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_20you")
+script = ExtResource("29_c5cfd")
+
+[node name="1" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=322062143]
+visible = false
+position = Vector2(3.6425018, 9.883308)
+scale = Vector2(1.6744974, 1.6744974)
+texture = ExtResource("30_v40no")
+
+[node name="2" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=1836524095]
+visible = false
+position = Vector2(9.999954, 4.0000153)
+scale = Vector2(1.8664123, 1.8664122)
+texture = ExtResource("31_omb8t")
+
+[node name="3" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=1961272346]
+visible = false
+position = Vector2(10, 6.0000153)
+scale = Vector2(1.8699634, 1.8699634)
+texture = ExtResource("32_k5bb4")
+
+[node name="4" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=1875573809]
+visible = false
+position = Vector2(14, 14.000015)
+scale = Vector2(1.7173913, 1.7173915)
+texture = ExtResource("33_028el")
+
+[node name="5" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=385044855]
+visible = false
+position = Vector2(1.9999828, 10.000015)
+scale = Vector2(3.1145253, 3.114525)
+texture = ExtResource("34_yyc07")
+
+[node name="6" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=527724062]
+visible = false
+position = Vector2(6.0000033, 15.999992)
+scale = Vector2(3.2359552, 3.235955)
+texture = ExtResource("35_3le5t")
+
+[node name="PageText" type="Node2D" parent="Book/BookArt" unique_id=1871200240]
+script = ExtResource("36_v40no")
+
+[node name="1" type="Label" parent="Book/BookArt/PageText" unique_id=716939402]
+visible = false
+offset_left = 25.5
+offset_top = -153.5
+offset_right = 511.4192
+offset_bottom = -12.5
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "spawns orbitals
+that destroys
+enemies"
+horizontal_alignment = 1
+
+[node name="2" type="Label" parent="Book/BookArt/PageText" unique_id=2464370]
+visible = false
+offset_left = 21.5
+offset_top = -213.5
+offset_right = 507.4192
+offset_bottom = 119.5
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "turns the dot
+into stone
+
+gains more damage
+resitance at the
+cost of movement
+speed"
+horizontal_alignment = 1
+
+[node name="3" type="Label" parent="Book/BookArt/PageText" unique_id=1681442215]
+visible = false
+offset_left = 22.728168
+offset_top = -178.32988
+offset_right = 508.64737
+offset_bottom = 10.67012
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "gives the dot
+the ability
+to heal itself
+naturally"
+horizontal_alignment = 1
+
+[node name="4" type="Label" parent="Book/BookArt/PageText" unique_id=1312389815]
+visible = false
+offset_left = 21.783737
+offset_top = -205.37483
+offset_right = 507.70294
+offset_bottom = 79.62517
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "shields the player
+against laser
+damage after the
+player's health
+reaches a certain
+threshold"
+horizontal_alignment = 1
+
+[node name="5" type="Label" parent="Book/BookArt/PageText" unique_id=634196876]
+visible = false
+offset_left = 22.383581
+offset_top = -188.19753
+offset_right = 508.30276
+offset_bottom = 0.802475
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "magnatizes coins
+and attracts
+them to move
+torwards the dot"
+horizontal_alignment = 1
+
+[node name="6" type="Label" parent="Book/BookArt/PageText" unique_id=602151211]
+visible = false
+offset_left = 22.456297
+offset_top = -186.11523
+offset_right = 508.3755
+offset_bottom = 2.8847656
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "magnatizes healing
+item and attracts
+them to move
+torwards the dot"
+horizontal_alignment = 1
 
 [node name="NextPage" type="TextureButton" parent="Book" unique_id=1582689466]
 modulate = Color(0.9019608, 0.5921569, 0.5921569, 1)
@@ -457,6 +605,7 @@ frame_progress = 0.8440949
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1450101038]
 
 [node name="ScreenFlash" type="Sprite2D" parent="CanvasLayer" unique_id=1894972023]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(2, -3)
 scale = Vector2(14.138889, 8.216667)
