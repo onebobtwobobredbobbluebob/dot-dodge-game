@@ -31,6 +31,7 @@ func _ready() -> void:
 	$Paused/GoBack.pressed.connect(go_back)
 	$Shop/GoBack.pressed.connect(shop_go_back)
 	$Book/GoBack.pressed.connect(book_go_back)
+	$LeaderBoard/GoBack.pressed.connect(leaderboard_go_back)
 	
 	instantiate_shop()
 	
@@ -222,8 +223,11 @@ func in_leaderboard(delta: float):
 			#print("dwaefawef")
 	$Ded.visible = false
 	$LeaderBoard.visible = true
-	if Input.is_action_just_pressed("toggle_leaderboard") and not $LeaderBoard/LineEdit.has_focus():
-			leaderboard = false
+	if (Input.is_action_just_pressed("toggle_leaderboard") or Input.is_action_just_pressed("escape")) and not $LeaderBoard/LineEdit.has_focus():
+		leaderboard = false
+
+func leaderboard_go_back():
+	leaderboard = false
 
 func start_shop():
 	GameState.shop = true
