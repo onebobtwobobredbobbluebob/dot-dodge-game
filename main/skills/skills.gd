@@ -165,4 +165,6 @@ func _process(delta: float) -> void:
 		old_mouse_overs[s] = skill_outsides[s].mouse_over
 
 func book_pressed():
+	GameState.book = true
+	GameState.page = 0
 	emit_signal("book_opened")

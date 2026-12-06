@@ -48,4 +48,8 @@ func _process(delta: float) -> void:
 		for i in parts:
 			i.flash = 0.8
 			GameState.camera.shake += 0.1
+	if activated:
+		modulate = Color(1.0, 1.0, 1.0, modulate.a)
+	else:
+		modulate = Color(1.1, 1.1, 1.1, modulate.a)
 	old_activated = activated

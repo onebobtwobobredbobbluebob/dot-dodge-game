@@ -30,6 +30,7 @@ func _ready() -> void:
 	$Paused/EndRun.pressed.connect(end_run)
 	$Paused/GoBack.pressed.connect(go_back)
 	$Shop/GoBack.pressed.connect(shop_go_back)
+	$Book/GoBack.pressed.connect(book_go_back)
 	
 	instantiate_shop()
 	
@@ -41,6 +42,7 @@ func instantiate_shop():
 	instantiate_shop_item(0, 3, 2, 10, 5, "more heals")
 	instantiate_shop_item(0, 1, 3, 40, 0, "speed buff")
 	instantiate_shop_item(0, 4, 4, 25, 15, "deflect")
+	instantiate_shop_item(0, 2, 5, 35, 60, "notch ring")
 	
 	for i in shop_items:
 		$Shop/ScrollShop/VScrollBar/VBoxContainer.add_child(i)
@@ -70,6 +72,8 @@ func _process(delta: float) -> void:
 		$Startup.visible = true
 		startup_timer += delta * 0.5
 		$Title.visible = false
+		$Book.visible = false
+		$Ded.visible = false
 		$Shop.visible = false
 		if startup_timer < 1:
 			$Startup/Sprite2D.modulate.a = startup_timer
@@ -112,6 +116,7 @@ func in_main_menu():
 	$Ded.visible = false
 	$LeaderBoard.visible = false
 	$Shop.visible = false
+	$Book.visible = false
 	$Title.visible = true
 
 
@@ -127,6 +132,7 @@ func start_game():
 	$Ded.visible = false
 	$Shop.visible = false
 	$LeaderBoard.visible = false
+	$Book.visible = false
 	GameState.start_game()
 	world = WORLD.instantiate()
 	add_child(world)
@@ -136,6 +142,7 @@ func in_game(delta: float):
 	GameState.screen_flash.disabled = false
 	main = false
 	$Ded.visible = false
+	$Book.visible = false
 	if game_paused == false:
 		if timer > 1.5:
 			start_death_screen()
@@ -180,6 +187,7 @@ func in_death_screen():
 	main = false
 	$Ded.visible = true
 	$LeaderBoard.visible = false
+	$Book.visible = false
 	if Input.is_action_just_pressed("toggle_leaderboard"):
 		start_leaderboard()
 	elif Input.is_action_just_pressed("escape"):
@@ -219,16 +227,23 @@ func in_leaderboard(delta: float):
 
 func start_shop():
 	GameState.shop = true
+	GameState.book = false
 
 
 func in_shop():
 	GameState.screen_flash.disabled = false
 	main = false
-	$Shop.visible = true
+	if GameState.book:
+		$Book.visible = true
+		$Shop.visible = false
+	else:
+		$Book.visible = false
+		$Shop.visible = true
 	$Title.visible = false
 	
 	GameState.player_max_health = 80 + shop_items.get(0).level * 20
 	GameState.heal_spawn_rate = 14 - shop_items.get(1).level * 2
+	GameState.rings_unlocked = shop_items.get(4).level
 	if shop_items.get(2).level == 0:
 		GameState.speed = false
 	else:
@@ -236,12 +251,18 @@ func in_shop():
 	GameState.chance_of_deflecting = shop_items.get(3).level * 10
 	
 	if Input.is_action_just_pressed("escape"):
-		start_main_menu()
+		if not GameState.book:
+			start_main_menu()
+		else:
+			GameState.book = false
 	if Input.is_action_pressed("cheat3") and Input.is_action_just_pressed("cheat") and Input.is_action_just_pressed("cheat2"):
 		GameState.total_coins += 50000
 
 func shop_go_back():
 	start_main_menu()
+
+func book_go_back():
+	GameState.book = false
 
 func broke_no_money():
 	$Shop/Node2D/Label3.shake += 5

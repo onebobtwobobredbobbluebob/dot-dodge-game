@@ -183,6 +183,7 @@ texture = ExtResource("18_jqlyh")
 texture = ExtResource("8_1knda")
 
 [node name="Locked" type="Sprite2D" parent="Node2D" unique_id=1373912056]
+visible = false
 scale = Vector2(1.004, 1.008)
 script = ExtResource("22_0vwoi")
 

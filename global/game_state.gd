@@ -13,12 +13,14 @@ var speed: bool = false
 var chance_of_deflecting: int = 0
 var shop: bool = false
 var screen_flash: Sprite2D
-var rings_unlocked: int = 1
+var rings_unlocked: int = 0
 var skills_tree: Node2D
 var skill_dist: float = 150
 var skill_activations: Array[Skill]
 var background: int = 3
 var paused: bool = false
+var book: bool = false
+var page: int = 0
 
 func _process(delta: float) -> void:
 	if not paused:
