@@ -1,7 +1,15 @@
 extends Node2D
 
-
 func _physics_process(delta: float) -> void:
+	if GameState.skill_activations[6].activated and GameState.player.temp_health > 0:
+		$TempBar.visible = true
+		$TempBar.target_alpha = 1
+		
+	else:
+		if not GameState.skill_activations[6].activated:
+			$TempBar.visible = false
+		else:
+			$TempBar.target_alpha = 0
 	var x: float
 	if GameState.player.health < 0:
 		GameState.player.health = 0

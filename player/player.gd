@@ -4,6 +4,7 @@ const DEFLECT_PARTICLES = preload("uid://6m76bfy25dbd")
 var speed: float = 0
 var old_pos: Vector2 = position
 var max_health: float = GameState.player_max_health
+var temp_health: float = max_health / 2.0
 var health: float = max_health
 var flash_timer: float = 0
 var flash: float = 1
@@ -63,7 +64,7 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 			flash = flash_time * 0.6
 			var deflect = DEFLECT_PARTICLES.instantiate()
 			add_child(deflect)
-			health -= damage * 0.1
+			health_subtract(damage * 0.1)
 			emit_signal("screen_flash")
 			GameState.camera.shake += screen_shake * 0.35
 
@@ -71,7 +72,15 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 	GameState.camera.shake += screen_shake
 	flash = flash_time
 	if GameState.skill_activations[3].activated and damage > 0:
-		health -= damage * 0.5
+		health_subtract(damage * 0.5)
+	else:
+		health_subtract(damage)
+
+func health_subtract(damage: float):
+	if GameState.skill_activations[6].activated and temp_health > 0 and damage > 0:
+		var remaining: float = max(damage - temp_health, 0)
+		temp_health -= damage
+		health -= remaining
 	else:
 		health -= damage
 

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://8358sjvwhetm" path="res://ui/health_insides_laser.gd" id="7_du5ao"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="8_2n7ww"]
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="9_qgbw2"]
+[ext_resource type="Script" uid="uid://c0uprr5wi0u78" path="res://ui/temp_bar.gd" id="12_qbm07"]
 [ext_resource type="Texture2D" uid="uid://do28hew4vjxt0" path="res://assets/health_bar_fillings_temp.png" id="12_s4co4"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_20you"]
@@ -138,14 +139,15 @@ anim_offset_max = 1.0
 
 [node name="TempBar" type="Node2D" parent="." unique_id=963899216]
 position = Vector2(0, -50)
+script = ExtResource("12_qbm07")
 
 [node name="Sprite2D3" type="Sprite2D" parent="TempBar" unique_id=706761043]
 clip_children = 2
 texture = ExtResource("2_u6yb3")
 
 [node name="HealthFlashEffect" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1524532131]
-modulate = Color(0.76, 0.81200004, 1, 0.93333334)
-position = Vector2(-236, 0)
+modulate = Color(1, 0.976, 0.76, 0.93333334)
+position = Vector2(-108, 0)
 texture = ExtResource("3_u6yb3")
 
 [node name="HealthHealEffect" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=56205545]
@@ -155,11 +157,10 @@ position = Vector2(-3, 0)
 texture = ExtResource("3_u6yb3")
 
 [node name="HealthInsides" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=894853996]
-position = Vector2(-149, 0)
+position = Vector2(-3, 0)
 texture = ExtResource("12_s4co4")
 
 [node name="Sprite2D2" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1905874647]
-visible = false
 texture = ExtResource("4_nmrkx")
 
 [node name="HealthInsidesLaser" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1162865554]
@@ -170,7 +171,6 @@ texture = ExtResource("6_nmrkx")
 script = ExtResource("7_du5ao")
 
 [node name="Sprite2D3" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=789398662]
-visible = false
 modulate = Color(0.43, 0.43, 0.43, 0.54901963)
 position = Vector2(-335, 7.703124)
 scale = Vector2(4.215966, 0.45351568)
@@ -183,7 +183,6 @@ clip_children = 2
 texture = ExtResource("5_du5ao")
 
 [node name="Sprite2D2" type="Sprite2D" parent="TempBar/Sprite2D" unique_id=1315657583]
-visible = false
 modulate = Color(0.65, 0.65, 0.65, 0.78431374)
 position = Vector2(-335, 7.703124)
 scale = Vector2(4.215966, 0.45351568)
@@ -192,6 +191,7 @@ flip_h = true
 script = ExtResource("9_qgbw2")
 
 [node name="HealParticles2" type="CPUParticles2D" parent="TempBar" unique_id=1143879180]
+visible = false
 light_mask = 257
 material = SubResource("CanvasItemMaterial_20you")
 position = Vector2(0, 12)
@@ -217,6 +217,7 @@ color_initial_ramp = SubResource("Gradient_nmrkx")
 anim_offset_max = 1.0
 
 [node name="HealParticles" type="CPUParticles2D" parent="TempBar" unique_id=1073459086]
+visible = false
 light_mask = 257
 material = SubResource("CanvasItemMaterial_20you")
 position = Vector2(0, 6)

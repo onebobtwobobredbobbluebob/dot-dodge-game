@@ -40,9 +40,9 @@ func _ready() -> void:
 func instantiate_shop():
 	instantiate_shop_item(0, 5, 1, 5, 5, "hp buff")
 	instantiate_shop_item(0, 3, 2, 10, 5, "more heals")
+	instantiate_shop_item(0, 2, 5, 35, 60, "notch ring")
 	instantiate_shop_item(0, 1, 3, 40, 0, "speed buff")
 	instantiate_shop_item(0, 4, 4, 25, 15, "deflect")
-	instantiate_shop_item(0, 2, 5, 35, 60, "notch ring")
 	
 	for i in shop_items:
 		$Shop/ScrollShop/VScrollBar/VBoxContainer.add_child(i)
@@ -243,12 +243,12 @@ func in_shop():
 	
 	GameState.player_max_health = 80 + shop_items.get(0).level * 20
 	GameState.heal_spawn_rate = 14 - shop_items.get(1).level * 2
-	GameState.rings_unlocked = shop_items.get(4).level
-	if shop_items.get(2).level == 0:
+	GameState.rings_unlocked = shop_items.get(2).level
+	if shop_items.get(3).level == 0:
 		GameState.speed = false
 	else:
 		GameState.speed = true
-	GameState.chance_of_deflecting = shop_items.get(3).level * 10
+	GameState.chance_of_deflecting = shop_items.get(4).level * 10
 	
 	if Input.is_action_just_pressed("escape"):
 		if not GameState.book:

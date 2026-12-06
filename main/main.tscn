@@ -47,6 +47,7 @@
 [ext_resource type="Texture2D" uid="uid://clrdoelsr4n6s" path="res://assets/shop/4.png" id="33_028el"]
 [ext_resource type="Texture2D" uid="uid://cqm0oupifsqej" path="res://assets/shop/5.png" id="34_yyc07"]
 [ext_resource type="Texture2D" uid="uid://b8e0k1dl44pb3" path="res://assets/shop/6.png" id="35_3le5t"]
+[ext_resource type="Texture2D" uid="uid://dhdhyibjhy0db" path="res://assets/7.png" id="36_omb8t"]
 [ext_resource type="Script" uid="uid://b2efubcewpkhh" path="res://main/page_text.gd" id="36_v40no"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_20you"]
@@ -395,6 +396,11 @@ position = Vector2(6.0000033, 15.999992)
 scale = Vector2(3.2359552, 3.235955)
 texture = ExtResource("35_3le5t")
 
+[node name="7" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=1434611948]
+position = Vector2(0.25424194, 1.04904175e-05)
+scale = Vector2(1.4797688, 1.4797689)
+texture = ExtResource("36_omb8t")
+
 [node name="PageText" type="Node2D" parent="Book/BookArt" unique_id=1871200240]
 script = ExtResource("36_v40no")
 
@@ -496,6 +502,25 @@ text = "magnatizes healing
 item and attracts
 them to move
 torwards the dot"
+horizontal_alignment = 1
+
+[node name="7" type="Label" parent="Book/BookArt/PageText" unique_id=1128650258]
+offset_left = 20.167908
+offset_top = -251.64615
+offset_right = 506.0871
+offset_bottom = 146.92471
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "adds a new
+heath bar on top
+your existing one
+that absorbs
+damage
+
+this health bar
+can not heal"
 horizontal_alignment = 1
 
 [node name="NextPage" type="TextureButton" parent="Book" unique_id=1582689466]
@@ -605,7 +630,6 @@ frame_progress = 0.8440949
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1450101038]
 
 [node name="ScreenFlash" type="Sprite2D" parent="CanvasLayer" unique_id=1894972023]
-visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(2, -3)
 scale = Vector2(14.138889, 8.216667)
@@ -647,4 +671,4 @@ offset_top = 58.0
 offset_right = 134.0
 offset_bottom = 121.0
 theme_override_font_sizes/font_size = 40
-text = "go back"
+text = "title screen"

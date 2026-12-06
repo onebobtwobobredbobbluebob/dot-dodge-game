@@ -7,6 +7,7 @@ func _process(delta: float) -> void:
 	$"4".visible = false
 	$"5".visible = false
 	$"6".visible = false
+	$"6".visible = false
 	
 	var string: String = str(GameState.page + 1)
 	find_child(string).visible = true
