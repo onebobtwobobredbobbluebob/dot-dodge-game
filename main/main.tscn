@@ -49,6 +49,7 @@
 [ext_resource type="Texture2D" uid="uid://b8e0k1dl44pb3" path="res://assets/shop/6.png" id="35_3le5t"]
 [ext_resource type="Texture2D" uid="uid://dhdhyibjhy0db" path="res://assets/7.png" id="36_omb8t"]
 [ext_resource type="Script" uid="uid://b2efubcewpkhh" path="res://main/page_text.gd" id="36_v40no"]
+[ext_resource type="Texture2D" uid="uid://dofah1d32gc7p" path="res://assets/8.png" id="37_k5bb4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_20you"]
 radius = 68.509224
@@ -179,7 +180,7 @@ offset_left = -549.0
 offset_top = -268.0
 offset_right = 493.0
 offset_bottom = 69.0
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 28
 text = "loading..."
 
 [node name="Label" type="Label" parent="LeaderBoard/Label" unique_id=1283410986]
@@ -397,9 +398,15 @@ scale = Vector2(3.2359552, 3.235955)
 texture = ExtResource("35_3le5t")
 
 [node name="7" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=1434611948]
+visible = false
 position = Vector2(0.25424194, 1.04904175e-05)
 scale = Vector2(1.4797688, 1.4797689)
 texture = ExtResource("36_omb8t")
+
+[node name="8" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=223771787]
+position = Vector2(29.2299, -7.9999847)
+scale = Vector2(3.9268284, 3.9268289)
+texture = ExtResource("37_k5bb4")
 
 [node name="PageText" type="Node2D" parent="Book/BookArt" unique_id=1871200240]
 script = ExtResource("36_v40no")
@@ -505,6 +512,7 @@ torwards the dot"
 horizontal_alignment = 1
 
 [node name="7" type="Label" parent="Book/BookArt/PageText" unique_id=1128650258]
+visible = false
 offset_left = 20.167908
 offset_top = -251.64615
 offset_right = 506.0871
@@ -521,6 +529,23 @@ damage
 
 this health bar
 can not heal"
+horizontal_alignment = 1
+
+[node name="8" type="Label" parent="Book/BookArt/PageText" unique_id=902844264]
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "skips the first
+40 seconds of a
+round
+
+good for avoiding
+tedious gameplay"
 horizontal_alignment = 1
 
 [node name="NextPage" type="TextureButton" parent="Book" unique_id=1582689466]

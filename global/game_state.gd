@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 
 func start_game():
 	timer = 0
+	if skill_activations[7].activated:
+		timer = 40
 	coins = 0
 	alive = 1
-	

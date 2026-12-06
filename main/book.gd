@@ -6,7 +6,7 @@ func _ready() -> void:
 	$NextPage.pressed.connect(next)
 
 func _process(delta: float) -> void:
-	if GameState.page >= 6:
+	if GameState.page >= 7:
 		$NextPage.modulate = Color(0.9, 0.594, 0.594, 1.0)
 		$NextPage.animation_disabled = true
 	else:
@@ -21,8 +21,8 @@ func _process(delta: float) -> void:
 	
 	if GameState.page < 0:
 		GameState.page = 0
-	if GameState.page > 6:
-		GameState.page = 6
+	if GameState.page > 7:
+		GameState.page = 7
 	
 	$BookArt/Pages.frame = GameState.page
 

@@ -18,11 +18,15 @@ var goal2: float = 30
 var goal3: float = 22
 var goal4: float = 55
 var goal5: float = 15
-var goal6: float = randf_range(140, 250)
+var goal6: float = randf_range(10400, 20050)
 var started = true
 
 func _ready() -> void:
 	$Player.screen_flash.connect(GameState.screen_flash.flash_50)
+	goal = 4 - 3 * int(GameState.skill_activations[7].activated)
+	goal2 = 30 - 15 * int(GameState.skill_activations[7].activated)
+	goal3 = 22 - 18 * int(GameState.skill_activations[7].activated)
+	goal4 = 55 - 40 * int(GameState.skill_activations[7].activated)
 
 func start_game():
 	started = true
