@@ -68,5 +68,5 @@ func shake() -> float:
 	var dist: float = (position - GameState.player.position).length()
 	if dist < 100:
 		dist = 100
-	var shake: float = 5000 / dist
-	return shake
+	var shakey: float = 5000 / dist
+	return shakey
