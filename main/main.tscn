@@ -115,6 +115,7 @@ texture = ExtResource("8_wpvt5")
 texture = ExtResource("9_amlcg")
 
 [node name="Ded" type="Node2D" parent="." unique_id=2026882504]
+visible = false
 position = Vector2(0, -20)
 
 [node name="Sprite2D3" type="Sprite2D" parent="Ded" unique_id=1441066708]
@@ -166,6 +167,7 @@ script = ExtResource("8_bsumw")
 visible = false
 
 [node name="LeaderBoard" type="Node2D" parent="." unique_id=1615649707]
+visible = false
 
 [node name="Sprite2D3" type="Sprite2D" parent="LeaderBoard" unique_id=1816456791]
 modulate = Color(0.23551998, 0.21439998, 0.32, 1)

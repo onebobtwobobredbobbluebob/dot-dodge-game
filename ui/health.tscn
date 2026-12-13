@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dqyugskh0mrhc"]
 
 [ext_resource type="Script" uid="uid://bw7w0rx4gpi5d" path="res://ui/health.gd" id="1_lpdhr"]
+[ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="2_0gg44"]
 [ext_resource type="Texture2D" uid="uid://gtkcs5ldyft1" path="res://assets/health_bar_empty.png" id="2_u6yb3"]
 [ext_resource type="Texture2D" uid="uid://c2ig8m2tjn6q0" path="res://assets/health_bar_fillings.png" id="3_2lrnv"]
 [ext_resource type="Texture2D" uid="uid://bcj5bqyk7t3h7" path="res://assets/health_bar_fillings_white.png" id="3_u6yb3"]
@@ -13,6 +14,10 @@
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="9_qgbw2"]
 [ext_resource type="Script" uid="uid://c0uprr5wi0u78" path="res://ui/temp_bar.gd" id="12_qbm07"]
 [ext_resource type="Texture2D" uid="uid://do28hew4vjxt0" path="res://assets/health_bar_fillings_temp.png" id="12_s4co4"]
+
+[sub_resource type="Gradient" id="Gradient_d5n2w"]
+offsets = PackedFloat32Array(0, 0.6847826, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.875, 1, 1, 1, 0)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_20you"]
 particles_animation = true
@@ -39,6 +44,54 @@ colors = PackedColorArray(0.79, 1, 1, 1, 1, 1, 1, 1)
 
 [node name="Health" type="Node2D" unique_id=1775163025]
 script = ExtResource("1_lpdhr")
+
+[node name="LowParticles" type="Node2D" parent="." unique_id=323895919]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="LowParticles" unique_id=103642444]
+position = Vector2(0, -10)
+amount = 30
+texture = ExtResource("2_0gg44")
+lifetime = 5.0
+randomness = 0.5
+fract_delta = false
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(80, 0)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_d5n2w")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="LowParticles" unique_id=1127450435]
+position = Vector2(0, -10)
+amount = 30
+texture = ExtResource("2_0gg44")
+lifetime = 4.0
+randomness = 0.5
+fract_delta = false
+local_coords = true
+emission_shape = 3
+emission_rect_extents = Vector2(100, 0)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 50.0
+angular_velocity_min = 10.0
+angular_velocity_max = 10.0
+angle_min = -720.0
+angle_max = 720.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_d5n2w")
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=2146293683]
 clip_children = 2
@@ -138,6 +191,7 @@ color_initial_ramp = SubResource("Gradient_6ituw")
 anim_offset_max = 1.0
 
 [node name="TempBar" type="Node2D" parent="." unique_id=963899216]
+visible = false
 position = Vector2(0, -50)
 script = ExtResource("12_qbm07")
 
