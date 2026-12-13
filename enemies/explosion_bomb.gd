@@ -9,13 +9,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if not $CPUParticles2D.emitting and not $CPUParticles2D2.emitting and not $CPUParticles2D3.emitting:
-		$Area2D/CollisionShape2D.disabled = true
 		timer += delta
 	else:
-		$Area2D/CollisionShape2D.disabled = false
 		$CPUParticles2D/WhiteOverlay.modulate.a = $Area2D.flash
 		$CPUParticles2D2/WhiteOverlay.modulate.a = $Area2D.flash
-		$GameState.camera.shake += 14
+		GameState.camera.shake += delta * 10
+	
+	$Area2D.flash += $Area2D2.flash
+	$Area2D2.flash = 0
 	
 	if timer > 2:
 		queue_free()

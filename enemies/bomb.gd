@@ -13,10 +13,10 @@ var target_position: Vector2
 var starting_position: Vector2
 var alive: bool = true
 func _ready() -> void:
-	print("spawned bomb")
+	#print("spawned bomb")
 	find_spawn()
 	#target_position = Vector2(randf_range(-GameState.CENTER.x * 0.9, GameState.CENTER.x * 0.9), randf_range(-GameState.CENTER.y * 0.9, GameState.CENTER.y * 0.9))
-	while (target_position - GameState.player.position).length() < 320:
+	while (target_position - GameState.player.position).length() < 250:
 		#target_position = Vector2(randf_range(-GameState.CENTER.x * 0.9, GameState.CENTER.x * 0.9), randf_range(-GameState.CENTER.y * 0.9, GameState.CENTER.y * 0.9))
 		find_spawn()
 func find_spawn():
@@ -68,7 +68,13 @@ func _physics_process(delta: float) -> void:
 			#print("nji4hufbwejh4e")
 			GameState.coins += 50
 			delete()
-			
+		
+		for item in get_overlapping_areas():
+			if item is Bomb:
+				delete()
+			if item is BombExplosion:
+				delete()
+		
 			#damage_cooldown = 0.1
 			#flash = 0.3
 		#damage_cooldown -= delta
@@ -77,21 +83,22 @@ func _physics_process(delta: float) -> void:
 		flash = lerp(flash, 0.0, 1 - pow(0.000005, delta))
 		$Sprite2D/WhiteOverlay.modulate.a = flash
 	else:
-		modulate.a -= delta * 5
-		scale += Vector2(1, 1) * delta
-		if modulate.a <= 0:
+		modulate.a -= delta * 6
+		scale -= Vector2(1, 1) * delta * 2
+		if modulate.a <= 0.2:
+			var explosion = EXPLOSION.instantiate()
+			explosion.position = position
+			explosion.position += transform.x * 30
+			GameState.camera.shake += shake()
+			add_sibling(explosion)
 			queue_free()
 		#print(modulate.a)
 
 func delete():
 	alive = false
 	modulate.a = 1
-	var explosion = EXPLOSION.instantiate()
-	explosion.position = position
-	explosion.position += transform.x * 30
-	GameState.camera.shake += shake()
+	GameState.camera.shake += shake() * 0.2
 	#GameState.camera.zoom = Vector2(0.9, 0.9)
-	add_sibling(explosion)
 
 func shake() -> float:
 	var dist: float = (position - GameState.player.position).length()

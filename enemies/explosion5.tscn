@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="4_p1xbd"]
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="4_vbmja"]
 [ext_resource type="Script" uid="uid://cm3ikcm171fpt" path="res://enemies/bomb_explosion_area.gd" id="5_p1xbd"]
+[ext_resource type="Script" uid="uid://cmsavyfc36ngv" path="res://enemies/bomb_explosion_collision.gd" id="8_vbmja"]
+[ext_resource type="Script" uid="uid://ne06dkljoetu" path="res://enemies/bomb_explosion_area2.gd" id="9_ryqey"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a7p73"]
 particles_animation = true
@@ -75,11 +77,11 @@ anim_offset_max = 1.0
 script = ExtResource("3_vi6f6")
 
 [node name="WhiteOverlay" type="Sprite2D" parent="CPUParticles2D2" unique_id=1819393984]
-visible = false
 scale = Vector2(7.0777774, 7.0777774)
 texture = ExtResource("4_vbmja")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1812128018]
+clip_children = 2
 emitting = false
 amount = 100
 texture = ExtResource("3_a7p73")
@@ -102,7 +104,6 @@ color_initial_ramp = SubResource("Gradient_akev0")
 script = ExtResource("3_vi6f6")
 
 [node name="WhiteOverlay" type="Sprite2D" parent="CPUParticles2D" unique_id=2127140971]
-visible = false
 scale = Vector2(7.0777774, 7.0777774)
 texture = ExtResource("4_vbmja")
 
@@ -128,3 +129,11 @@ script = ExtResource("5_p1xbd")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=213181307]
 shape = SubResource("CircleShape2D_d5n2w")
+script = ExtResource("8_vbmja")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=522838858]
+script = ExtResource("9_ryqey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=734564924]
+shape = SubResource("CircleShape2D_d5n2w")
+script = ExtResource("8_vbmja")

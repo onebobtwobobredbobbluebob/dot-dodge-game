@@ -80,7 +80,7 @@ func _process(delta: float) -> void:
 		
 		if timer7 > goal7:
 			add_item(BOMB, min(round(randf_range(1, 1 + ((GameState.timer - 100) / 60))), 3))
-			goal7 = randf_range(1, 3)
+			goal7 = randf_range(0.5, 1.5)
 			timer7 = 0
 		
 		timer += delta
