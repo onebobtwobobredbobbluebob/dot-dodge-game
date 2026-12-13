@@ -1,7 +1,8 @@
 extends Area2D
 
 class_name Rocket
-const EXPLOSION = preload("uid://dykqlw6vlw81a")
+#const EXPLOSION = preload("uid://ckgxiq2knlhco")
+const EXPLOSION = preload("uid://ckgxiq2knlhco")
 
 var acceleration: float = 4
 var speed: float = 3

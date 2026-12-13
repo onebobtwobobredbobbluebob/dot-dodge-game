@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://dykqlw6vlw81a"]
 
 [ext_resource type="Texture2D" uid="uid://f6vcvrybpkr2" path="res://assets/particle_1.png" id="1_64ibn"]
-[ext_resource type="Script" uid="uid://blc0uhalrxn1r" path="res://enemies/explosion.gd" id="1_ovo5l"]
+[ext_resource type="Script" uid="uid://dd4dil1fgcq3h" path="res://enemies/explosion_rocket.gd" id="1_ovo5l"]
 
 [sub_resource type="Gradient" id="Gradient_ovo5l"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_1vlv1"]
-offsets = PackedFloat32Array(0, 0.12972973, 1)
-colors = PackedColorArray(1, 0.68333334, 0, 1, 1, 0.31666666, 0, 1, 1, 0, 0, 1)
+offsets = PackedFloat32Array(0, 0.8369565, 1)
+colors = PackedColorArray(1, 0.7166667, 0, 1, 1, 0.31666666, 0, 1, 1, 0.2166667, 0, 1)
 
 [node name="Explosion" type="Node2D" unique_id=1987168652]
 script = ExtResource("1_ovo5l")
@@ -27,5 +27,24 @@ initial_velocity_min = 400.0
 initial_velocity_max = 450.0
 damping_min = 180.0
 damping_max = 220.0
+color_ramp = SubResource("Gradient_ovo5l")
+color_initial_ramp = SubResource("Gradient_1vlv1")
+
+[node name="CPUParticles2D2" type="CPUParticles2D" parent="." unique_id=535217278]
+emitting = false
+amount = 10
+texture = ExtResource("1_64ibn")
+lifetime = 0.9
+one_shot = true
+explosiveness = 0.9
+emission_shape = 1
+emission_sphere_radius = 10.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 250.0
+initial_velocity_max = 300.0
+damping_min = 220.0
+damping_max = 260.0
+scale_amount_max = 1.2
 color_ramp = SubResource("Gradient_ovo5l")
 color_initial_ramp = SubResource("Gradient_1vlv1")

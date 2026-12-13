@@ -46,6 +46,7 @@ colors = PackedColorArray(0.79, 1, 1, 1, 1, 1, 1, 1)
 script = ExtResource("1_lpdhr")
 
 [node name="LowParticles" type="Node2D" parent="." unique_id=323895919]
+visible = false
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="LowParticles" unique_id=103642444]
 position = Vector2(0, -10)
@@ -191,7 +192,6 @@ color_initial_ramp = SubResource("Gradient_6ituw")
 anim_offset_max = 1.0
 
 [node name="TempBar" type="Node2D" parent="." unique_id=963899216]
-visible = false
 position = Vector2(0, -50)
 script = ExtResource("12_qbm07")
 
@@ -216,13 +216,6 @@ texture = ExtResource("12_s4co4")
 
 [node name="Sprite2D2" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1905874647]
 texture = ExtResource("4_nmrkx")
-
-[node name="HealthInsidesLaser" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=1162865554]
-visible = false
-modulate = Color(1, 1, 1, 0.5882353)
-position = Vector2(-210, 0)
-texture = ExtResource("6_nmrkx")
-script = ExtResource("7_du5ao")
 
 [node name="Sprite2D3" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=789398662]
 modulate = Color(0.43, 0.43, 0.43, 0.54901963)
