@@ -1,18 +1,26 @@
 [gd_scene format=3 uid="uid://bopw12vkrdp28"]
 
-[ext_resource type="Script" uid="uid://fxq05kkohn0k" path="res://enemies/rocket.gd" id="1_me166"]
+[ext_resource type="Script" uid="uid://umor2up8oomn" path="res://enemies/bomb.gd" id="1_lkymb"]
 [ext_resource type="Texture2D" uid="uid://b7gtprycpebi5" path="res://assets/shop/speed_upgrade.png" id="2_me166"]
+[ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="7_wqhfh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j6o8d"]
 radius = 45.0
 
 [node name="Bomb" type="Area2D" unique_id=866823053]
-script = ExtResource("1_me166")
+script = ExtResource("1_lkymb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=647776671]
+clip_children = 2
 position = Vector2(0, -1)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_me166")
+
+[node name="WhiteOverlay" type="Sprite2D" parent="Sprite2D" unique_id=149639689]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(0, 2)
+scale = Vector2(2, 2)
+texture = ExtResource("7_wqhfh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021559217]
 shape = SubResource("CircleShape2D_j6o8d")
