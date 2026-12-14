@@ -54,8 +54,13 @@ func _physics_process(delta: float) -> void:
 			item.flash = 1.5
 			GameState.camera.shake += shake() * 0.65
 			delete()
+		if item is Bomb:
+			item.flash = 0.6
+			GameState.camera.shake += shake() * 0.65
+			item.delete()
+			delete()
 		if item is BombExplosion:
-			item.flash = 0.3
+			item.flash = 0.6
 			GameState.camera.shake += shake() * 0.65
 			delete()
 		

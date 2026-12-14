@@ -49,8 +49,12 @@ func _physics_process(delta: float) -> void:
 			else:
 				if damage_cooldown < 0:
 					if GameState.camera.shake < 30:
+						if GameState.player.health > 0:
+							GameState.laser_dmg += dmg
 						GameState.player.get_hit(dmg, 0.7, 3)
 					else:
+						if GameState.player.health > 0:
+							GameState.laser_dmg += dmg
 						GameState.player.get_hit(dmg, 0.7, 0)
 					damage_cooldown = 0.014
 					flash = 0.4

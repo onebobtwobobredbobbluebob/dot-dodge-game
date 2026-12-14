@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://djmmxotl1bcvn" path="res://world/score_count.gd" id="7_sc4t8"]
 [ext_resource type="Script" uid="uid://c75se40jknbvx" path="res://world/vignette.gd" id="8_4papg"]
 [ext_resource type="Texture2D" uid="uid://bnnyefriok2i6" path="res://assets/vignette_white.png" id="8_ai45w"]
+[ext_resource type="Script" uid="uid://bnfrcp7en7vou" path="res://world/new_skill_text.gd" id="10_mad0u"]
 
 [node name="World" type="Node2D" unique_id=556920693]
 script = ExtResource("1_h5o24")
@@ -67,6 +68,18 @@ theme_override_colors/font_shadow_color = Color(0.16470589, 0.79607844, 0.8, 1)
 theme_override_font_sizes/font_size = 39
 text = "Coins: 0"
 script = ExtResource("7_fyhu2")
+
+[node name="NewSkill" type="Label" parent="." unique_id=1510208513]
+modulate = Color(0, 0.076666646, 0.2, 0)
+offset_left = 259.0
+offset_top = 291.0
+offset_right = 629.0
+offset_bottom = 345.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_shadow_color = Color(0.16470589, 0.79607844, 0.8, 1)
+theme_override_font_sizes/font_size = 39
+text = "New Skill Unlocked!"
+script = ExtResource("10_mad0u")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2086182324]
 offset = Vector2(640, 360)

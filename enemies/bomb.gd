@@ -12,6 +12,8 @@ var flash: float = 0
 var target_position: Vector2
 var starting_position: Vector2
 var alive: bool = true
+var delete_speed: float = 6
+
 func _ready() -> void:
 	#print("spawned bomb")
 	find_spawn()
@@ -45,15 +47,16 @@ func _physics_process(delta: float) -> void:
 		timer += delta
 		if timer > 360:
 			timer = fmod(timer, 360)
-		if timer > 10:
+		if timer > 12:
 			scale = lerp(scale, Vector2(1, 1) * 0.5, 1 - pow(0.5, delta))
 			if fmod(timer, 0.2) > 0.1:
 				modulate.a = 1
 			else:
 				modulate.a = 1 - ((timer - 10) * 2)
-			if timer > 14:
+			if timer > 15:
 				#print("ded")
-				queue_free()
+				delete_speed = 2
+				delete()
 		scale = Vector2(1, 1) * (1 + cos(timer * 8) * 0.03)
 		#target_position.x += 10
 		#print(position.x)
@@ -66,12 +69,14 @@ func _physics_process(delta: float) -> void:
 		
 		if get_overlapping_bodies().has(GameState.player):
 			#print("nji4hufbwejh4e")
-			GameState.coins += 50
 			delete()
 		
 		for item in get_overlapping_areas():
 			if item is Bomb:
-				delete()
+				if timer > item.timer:
+					delete()
+				else:
+					acc_delete()
 			if item is BombExplosion:
 				delete()
 		
@@ -83,22 +88,25 @@ func _physics_process(delta: float) -> void:
 		flash = lerp(flash, 0.0, 1 - pow(0.000005, delta))
 		$Sprite2D/WhiteOverlay.modulate.a = flash
 	else:
-		modulate.a -= delta * 6
-		scale -= Vector2(1, 1) * delta * 2
-		if modulate.a <= 0.2:
-			var explosion = EXPLOSION.instantiate()
-			explosion.position = position
-			explosion.position += transform.x * 30
-			GameState.camera.shake += shake()
-			add_sibling(explosion)
-			queue_free()
+		modulate.a -= delta * delete_speed
+		scale -= Vector2(1, 1) * delta * (1 + delete_speed / 6.0)
+		if modulate.a <= 0:
+			acc_delete()
 		#print(modulate.a)
-
+	
 func delete():
 	alive = false
 	modulate.a = 1
 	GameState.camera.shake += shake() * 0.2
 	#GameState.camera.zoom = Vector2(0.9, 0.9)
+
+func acc_delete():
+	var explosion = EXPLOSION.instantiate()
+	explosion.position = position
+	explosion.position += transform.x * 30
+	GameState.camera.shake += shake()
+	add_sibling(explosion)
+	queue_free()
 
 func shake() -> float:
 	var dist: float = (position - GameState.player.position).length()

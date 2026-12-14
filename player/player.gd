@@ -16,6 +16,8 @@ func _ready() -> void:
 	GameState.player = self
 
 func _process(delta: float) -> void:
+	if health > max_health * 0.3:
+		GameState.time_since_healthy = 0
 	var lerp_time = 0.005
 	if GameState.speed:
 		lerp_time = 0.002
@@ -67,8 +69,10 @@ func get_hit(damage: float, flash_time: float, screen_shake: float):
 			health_subtract(damage * 0.1)
 			emit_signal("screen_flash")
 			GameState.camera.shake += screen_shake * 0.35
-
 			return
+		else:
+			GameState.time_since_hit = 0
+	
 	GameState.camera.shake += screen_shake
 	flash = flash_time
 	if GameState.skill_activations[3].activated and damage > 0:

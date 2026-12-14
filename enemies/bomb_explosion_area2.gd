@@ -10,7 +10,7 @@ func _ready() -> void:
 	pass
 
 func _process(delta: float) -> void:
-	if timer < 0.1:
+	if timer < 0.14:
 		$CollisionShape2D.disabled = false
 	else:
 		$CollisionShape2D.disabled = true

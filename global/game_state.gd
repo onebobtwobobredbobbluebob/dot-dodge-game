@@ -21,14 +21,60 @@ var background: int = 3
 var paused: bool = false
 var book: bool = false
 var page: int = 0
+var heal_items_gathered: int = 0
+var time_since_hit: float = 0
+var time_since_healthy: float = 0
+var laser_dmg: float = 0
+var skill_display: SkillDisplay
 
 func _process(delta: float) -> void:
 	if not paused:
 		timer += delta
+		time_since_hit += delta
+		time_since_healthy += delta
+	skill_unlocks()
 
 func start_game():
 	timer = 0
+	time_since_hit = 0
+	time_since_healthy = 0
+	laser_dmg = 0
 	if skill_activations[7].activated:
 		timer = 40
 	coins = 0
+	heal_items_gathered = 0
 	alive = 1
+
+func skill_unlocks():
+	if coins > 10:
+		if not skill_activations[0].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[0].unlocked = true
+	if heal_items_gathered > 15:
+		if not skill_activations[5].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[5].unlocked = true
+	if time_since_hit > 40:
+		if not skill_activations[2].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[2].unlocked = true
+	if laser_dmg > 200:
+		if not skill_activations[1].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[1].unlocked = true
+	if timer > 100:
+		if not skill_activations[7].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[7].unlocked = true
+	if time_since_healthy > 20:
+		if not skill_activations[3].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[3].unlocked = true
+	if timer > 140:
+		if not skill_activations[4].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[4].unlocked = true
+	if timer > 160:
+		if not skill_activations[6].unlocked:
+			skill_display.modulate.a = 50
+			skill_activations[6].unlocked = true

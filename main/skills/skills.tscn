@@ -17,6 +17,7 @@
 
 [sub_resource type="Resource" id="Resource_s0ga7"]
 script = ExtResource("2_brkye")
+name = "coin magnet"
 scale = 0.3
 position = Vector2(127.85, -105.664)
 texture = ExtResource("4_brkye")
@@ -26,6 +27,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_nfpqj"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 1, 0)])
+name = "laser shield"
 scale = 0.3
 position = Vector2(150.35, -144.636)
 texture = ExtResource("4_brkye")
@@ -35,6 +37,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_rtfep"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(1, 0, 1)])
+name = "natual healing"
 scale = 0.3
 position = Vector2(217.85, -183.607)
 texture = ExtResource("5_txcsx")
@@ -43,6 +46,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_tqmet"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0)])
+name = "stone"
 scale = 0.3
 position = Vector2(127.85, -183.607)
 texture = ExtResource("4_brkye")
@@ -52,6 +56,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_txcsx"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(1, 1, 0), Vector3(0, 0, 1), Vector3(0, 1, 1), Vector3(0, 2, 0)])
+name = "orbitals"
 scale = 0.3
 position = Vector2(37.85, -183.607)
 texture = ExtResource("4_brkye")
@@ -60,6 +65,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="Resource" id="Resource_brkye"]
 script = ExtResource("2_brkye")
+name = "heal magnet"
 scale = 0.3
 position = Vector2(60.35, -144.636)
 texture = ExtResource("4_brkye")
@@ -69,6 +75,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 [sub_resource type="Resource" id="Resource_oblg6"]
 script = ExtResource("2_brkye")
 layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0), Vector3(3, 0, 0), Vector3(4, 0, 0)])
+name = "temp health bar"
 scale = 0.3
 position = Vector2(15.35, -66.693)
 texture = ExtResource("4_brkye")
@@ -77,6 +84,7 @@ metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="Resource" id="Resource_o5ju0"]
 script = ExtResource("2_brkye")
+name = "timeskip"
 scale = 0.3
 position = Vector2(217.85, -105.664)
 texture = ExtResource("4_brkye")

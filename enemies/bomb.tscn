@@ -1,22 +1,32 @@
 [gd_scene format=3 uid="uid://bopw12vkrdp28"]
 
 [ext_resource type="Script" uid="uid://umor2up8oomn" path="res://enemies/bomb.gd" id="1_lkymb"]
-[ext_resource type="Texture2D" uid="uid://b7gtprycpebi5" path="res://assets/shop/speed_upgrade.png" id="2_me166"]
+[ext_resource type="Texture2D" uid="uid://dr3dxpbuu11s7" path="res://assets/bomb.png" id="2_io6sx"]
+[ext_resource type="Texture2D" uid="uid://2audftxikubm" path="res://assets/particle_explosion_4.png" id="4_mlyb3"]
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="7_wqhfh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j6o8d"]
-radius = 52.0
+radius = 44.0
+
+[sub_resource type="Gradient" id="Gradient_d5n2w"]
+offsets = PackedFloat32Array(0, 0.14673913, 0.3206522, 0.76086956, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.8474576, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_20you"]
+offsets = PackedFloat32Array(0, 0.10869565, 1)
+colors = PackedColorArray(1, 0.18333334, 0, 1, 1, 0.43333334, 0, 1, 1, 0.9333334, 0, 1)
 
 [node name="Bomb" type="Area2D" unique_id=866823053]
 script = ExtResource("1_lkymb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=647776671]
 clip_children = 2
-position = Vector2(0, -1)
+position = Vector2(-0.5, -0.5)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_me166")
+texture = ExtResource("2_io6sx")
 
 [node name="WhiteOverlay" type="Sprite2D" parent="Sprite2D" unique_id=149639689]
+visible = false
 modulate = Color(1, 1, 1, 0)
 position = Vector2(0, 2)
 scale = Vector2(2, 2)
@@ -24,3 +34,25 @@ texture = ExtResource("7_wqhfh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1021559217]
 shape = SubResource("CircleShape2D_j6o8d")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=552223758]
+position = Vector2(39, -50)
+rotation = 0.6736971
+amount = 30
+texture = ExtResource("4_mlyb3")
+speed_scale = 4.0
+explosiveness = 0.3
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(8, 2)
+spread = 180.0
+gravity = Vector2(0, -10)
+initial_velocity_max = 4.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+angle_min = -720.0
+angle_max = 75.0
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_d5n2w")
+color_initial_ramp = SubResource("Gradient_20you")
