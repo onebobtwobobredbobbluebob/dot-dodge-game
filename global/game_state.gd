@@ -48,33 +48,41 @@ func start_game():
 func skill_unlocks():
 	if coins > 10:
 		if not skill_activations[0].unlocked:
+			skill_display.skill_name = skill_activations[0].name
 			skill_display.modulate.a = 50
 			skill_activations[0].unlocked = true
 	if heal_items_gathered > 15:
 		if not skill_activations[5].unlocked:
+			skill_display.skill_name = skill_activations[5].name
 			skill_display.modulate.a = 50
 			skill_activations[5].unlocked = true
 	if time_since_hit > 40:
 		if not skill_activations[2].unlocked:
+			skill_display.skill_name = skill_activations[2].name
 			skill_display.modulate.a = 50
 			skill_activations[2].unlocked = true
 	if laser_dmg > 200:
 		if not skill_activations[1].unlocked:
+			skill_display.skill_name = skill_activations[1].name
 			skill_display.modulate.a = 50
 			skill_activations[1].unlocked = true
 	if timer > 100:
 		if not skill_activations[7].unlocked:
+			skill_display.skill_name = skill_activations[7].name
 			skill_display.modulate.a = 50
 			skill_activations[7].unlocked = true
 	if time_since_healthy > 20:
 		if not skill_activations[3].unlocked:
+			skill_display.skill_name = skill_activations[3].name
 			skill_display.modulate.a = 50
 			skill_activations[3].unlocked = true
 	if timer > 140:
 		if not skill_activations[4].unlocked:
+			skill_display.skill_name = skill_activations[4].name
 			skill_display.modulate.a = 50
 			skill_activations[4].unlocked = true
 	if timer > 160:
 		if not skill_activations[6].unlocked:
+			skill_display.skill_name = skill_activations[6].name
 			skill_display.modulate.a = 50
 			skill_activations[6].unlocked = true

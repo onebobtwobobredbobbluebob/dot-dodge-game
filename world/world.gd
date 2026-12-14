@@ -30,7 +30,7 @@ func _ready() -> void:
 	goal2 = 30 - 15 * int(GameState.skill_activations[7].activated)
 	goal3 = 22 - 18 * int(GameState.skill_activations[7].activated)
 	goal4 = 55 - 40 * int(GameState.skill_activations[7].activated)
-	goal7 = 75 - 40 * int(GameState.skill_activations[7].activated)
+	goal7 = 0 - 40 * int(GameState.skill_activations[7].activated)
 
 func start_game():
 	started = true
@@ -80,7 +80,8 @@ func _process(delta: float) -> void:
 		
 		if timer7 > goal7:
 			add_item(BOMB, min(round(randf_range(1, 1 + ((GameState.timer - 100) / 60))), 3))
-			goal5 = randf_range(max(25 / (1 + (GameState.timer / 60)), 6), max(30 / (1 + ((GameState.timer - 80) / 80)), 10))
+			#goal7 = 1
+			goal7 = randf_range(max(25 / (1 + (GameState.timer / 60)), 6), max(30 / (1 + ((GameState.timer - 80) / 80)), 10))
 			timer7 = 0
 		
 		timer += delta
@@ -91,7 +92,7 @@ func _process(delta: float) -> void:
 		timer6 += delta
 		timer7 += delta
 		
-
+		
 func add_item(ITEM: PackedScene, amount: int):
 	for i in range(amount):
 		var item = ITEM.instantiate()
