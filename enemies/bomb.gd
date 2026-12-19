@@ -39,10 +39,6 @@ func _physics_process(delta: float) -> void:
 	#print("still here")
 	if (target_position - position).length() > 1:
 		position = lerp(position, target_position, 1 - pow(0.00005, delta))
-	if GameState.skill_activations[0].activated:
-		var magnet = 250 - target_position.distance_to(GameState.player.position)
-		if magnet > 0:
-			target_position = target_position.move_toward(GameState.player.position, magnet * magnet * delta * 0.05)
 	if alive:
 		timer += delta
 		if timer > 360:

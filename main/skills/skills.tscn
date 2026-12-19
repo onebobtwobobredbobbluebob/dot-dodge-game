@@ -91,6 +91,46 @@ position = Vector2(217.85, -105.664)
 texture = ExtResource("6_6ya3y")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_prvj0"]
+load_path = "res://.godot/imported/skill_peice_basic_outline_white.png-fb8f4a390ef5ecd8dfc912ec6011b112.ctex"
+
+[sub_resource type="Resource" id="Resource_prvj0"]
+script = ExtResource("2_brkye")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(0, 0, 1), Vector3(0, 1, 1), Vector3(0, 1, 2)])
+name = "speed when low"
+scale = 0.3
+position = Vector2(352.85, -183.607)
+texture = SubResource("CompressedTexture2D_prvj0")
+modulate = Color(1, 0.7833333, 0, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
+[sub_resource type="Resource" id="Resource_6ya3y"]
+script = ExtResource("2_brkye")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(0, 1, 0), Vector3(0, 0, 1)])
+name = "thingy"
+scale = 0.3
+position = Vector2(262.85, -105.664)
+texture = ExtResource("4_brkye")
+modulate = Color(0, 0.5833335, 1, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
+[sub_resource type="Resource" id="Resource_67cva"]
+script = ExtResource("2_brkye")
+scale = 0.3
+position = Vector2(307.85, -183.607)
+texture = ExtResource("4_brkye")
+modulate = Color(1, 0.47000003, 0.99116653, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
+[sub_resource type="Resource" id="Resource_l3dsj"]
+script = ExtResource("2_brkye")
+layout = Array[Vector3]([Vector3(0, 0, 0), Vector3(1, 0, 0), Vector3(2, 0, 0), Vector3(3, 0, 0), Vector3(4, 0, 0)])
+scale = 0.3
+position = Vector2(15.35, -66.693)
+texture = ExtResource("4_brkye")
+modulate = Color(1, 0.53333336, 0, 1)
+metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2s2w8"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
@@ -99,7 +139,7 @@ size = Vector2(700, 400)
 
 [node name="Skills" type="Node2D" unique_id=47408911]
 script = ExtResource("1_nfpqj")
-skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye"), SubResource("Resource_oblg6"), SubResource("Resource_o5ju0")])
+skills = Array[ExtResource("2_brkye")]([SubResource("Resource_s0ga7"), SubResource("Resource_nfpqj"), SubResource("Resource_rtfep"), SubResource("Resource_tqmet"), SubResource("Resource_txcsx"), SubResource("Resource_brkye"), SubResource("Resource_oblg6"), SubResource("Resource_o5ju0"), SubResource("Resource_prvj0"), SubResource("Resource_6ya3y"), SubResource("Resource_67cva"), SubResource("Resource_l3dsj")])
 
 [node name="SkillBoard" type="Sprite2D" parent="." unique_id=303257634]
 self_modulate = Color(1, 1, 1, 0)
