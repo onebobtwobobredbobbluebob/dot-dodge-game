@@ -61,8 +61,6 @@ radius = 11.0
 
 [sub_resource type="SystemFont" id="SystemFont_wpvt5"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_20you"]
-
 [sub_resource type="Gradient" id="Gradient_d5n2w"]
 offsets = PackedFloat32Array(0, 0.20103092, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
@@ -366,10 +364,9 @@ script = ExtResource("27_yjufm")
 position = Vector2(1.5, -5.5)
 texture = ExtResource("27_d7rgo")
 
-[node name="Pages" type="AnimatedSprite2D" parent="Book/BookArt" unique_id=1735621396]
+[node name="Pages" type="Node2D" parent="Book/BookArt" unique_id=1547019912]
 position = Vector2(-259.5, -51.500008)
 scale = Vector2(0.5, 0.5)
-sprite_frames = SubResource("SpriteFrames_20you")
 script = ExtResource("29_c5cfd")
 
 [node name="1" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=322062143]
@@ -415,6 +412,7 @@ scale = Vector2(1.4797688, 1.4797689)
 texture = ExtResource("36_omb8t")
 
 [node name="8" type="Sprite2D" parent="Book/BookArt/Pages" unique_id=223771787]
+visible = false
 position = Vector2(29.2299, -7.9999847)
 scale = Vector2(3.9268284, 3.9268289)
 texture = ExtResource("37_k5bb4")

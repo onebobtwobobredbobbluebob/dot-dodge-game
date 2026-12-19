@@ -24,8 +24,6 @@ func _process(delta: float) -> void:
 	if GameState.page > 7:
 		GameState.page = 7
 	
-	$BookArt/Pages.frame = GameState.page
-
 
 func prev():
 	if $PrevPage.animation_disabled == false:

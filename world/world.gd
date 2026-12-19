@@ -21,7 +21,7 @@ var goal3: float = 22
 var goal4: float = 55
 var goal5: float = 15
 var goal6: float = randf_range(10400, 20050)
-var goal7: float = 75
+var goal7: float = 60
 var started = true
 
 func _ready() -> void:
@@ -30,7 +30,7 @@ func _ready() -> void:
 	goal2 = 30 - 15 * int(GameState.skill_activations[7].activated)
 	goal3 = 22 - 18 * int(GameState.skill_activations[7].activated)
 	goal4 = 55 - 40 * int(GameState.skill_activations[7].activated)
-	goal7 = 0 - 40 * int(GameState.skill_activations[7].activated)
+	goal7 = 60 - 40 * int(GameState.skill_activations[7].activated)
 
 func start_game():
 	started = true
@@ -79,10 +79,11 @@ func _process(delta: float) -> void:
 			timer6 = 0
 		
 		if timer7 > goal7:
-			add_item(BOMB, min(round(randf_range(1, 1 + ((GameState.timer - 100) / 60))), 3))
+			add_item(BOMB, min(round(randf_range(1, 1 + ((GameState.timer - 50) / 30))), 5))
 			#goal7 = 1
-			goal7 = randf_range(max(25 / (1 + (GameState.timer / 60)), 6), max(30 / (1 + ((GameState.timer - 80) / 80)), 10))
+			goal7 = randf_range(max(5 / (1 + (GameState.timer / 60)), 6), max(15 / (1 + ((GameState.timer - 80) / 80)), 10))
 			timer7 = 0
+		#print(goal7)
 		
 		timer += delta
 		timer2 += delta

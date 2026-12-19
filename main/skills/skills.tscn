@@ -5,10 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://ds77ba3160tk2" path="res://main/skills/skills_tree.tscn" id="2_hju8c"]
 [ext_resource type="Script" uid="uid://dvg3d46tyio7" path="res://main/skills/graph_edit.gd" id="3_2s2w8"]
 [ext_resource type="Texture2D" uid="uid://cjj4biydunsnd" path="res://assets/dot.png" id="3_83h37"]
+[ext_resource type="Texture2D" uid="uid://qhifs0paxiac" path="res://assets/skill_peice_timeskip.png" id="3_prvj0"]
 [ext_resource type="Texture2D" uid="uid://ih1njnjstd1t" path="res://assets/skill/skill_peice_basic_outline_white.png" id="4_brkye"]
 [ext_resource type="Texture2D" uid="uid://bgnjmqhaewv03" path="res://assets/white_overlay.png" id="5_pwtyx"]
 [ext_resource type="Texture2D" uid="uid://cs15gi5rpyhj6" path="res://assets/costume2.svg" id="5_tqmet"]
 [ext_resource type="Texture2D" uid="uid://b5w6lftc3h5ff" path="res://assets/skill/skill_peice_health_placeholder_basic_outline.png" id="5_txcsx"]
+[ext_resource type="Texture2D" uid="uid://ddduv4pdkhp1v" path="res://assets/temp_timeskip_placeholder_icon.png" id="6_6ya3y"]
 [ext_resource type="Texture2D" uid="uid://jm16q36bwvbk" path="res://assets/book.png" id="6_pwtyx"]
 [ext_resource type="Script" uid="uid://cj4mm0nbslb6g" path="res://main/skills/skill_board.gd" id="6_txcsx"]
 [ext_resource type="BitMap" uid="uid://b7ods737nw8qo" path="res://assets/book_alpha.png" id="7_oblg6"]
@@ -20,8 +22,7 @@ script = ExtResource("2_brkye")
 name = "coin magnet"
 scale = 0.3
 position = Vector2(127.85, -105.664)
-texture = ExtResource("4_brkye")
-modulate = Color(0.76, 0.69717336, 0.2888, 1)
+texture = ExtResource("3_prvj0")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="Resource" id="Resource_nfpqj"]
@@ -87,8 +88,7 @@ script = ExtResource("2_brkye")
 name = "timeskip"
 scale = 0.3
 position = Vector2(217.85, -105.664)
-texture = ExtResource("4_brkye")
-modulate = Color(0.6978379, 0.59668416, 1, 1)
+texture = ExtResource("6_6ya3y")
 metadata/_custom_type_script = "uid://dynh1xbkgxp0l"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2s2w8"]

@@ -261,7 +261,9 @@ func in_shop():
 			GameState.book = false
 	if Input.is_action_pressed("cheat3") and Input.is_action_just_pressed("cheat") and Input.is_action_just_pressed("cheat2"):
 		GameState.total_coins += 50000
-
+	if Input.is_action_pressed("cheat3") and Input.is_action_just_pressed("cheat_skill") and Input.is_action_just_pressed("cheat2"):
+		for i in GameState.skill_activations:
+			i.unlocked = true
 func shop_go_back():
 	start_main_menu()
 
