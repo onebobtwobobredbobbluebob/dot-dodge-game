@@ -541,6 +541,7 @@ can not heal"
 horizontal_alignment = 1
 
 [node name="8" type="Label" parent="Book/BookArt/PageText" unique_id=902844264]
+visible = false
 offset_left = 21.524885
 offset_top = -212.78737
 offset_right = 507.44406
@@ -555,6 +556,128 @@ round
 
 good for avoiding
 tedious gameplay"
+horizontal_alignment = 1
+
+[node name="9" type="Label" parent="Book/BookArt/PageText" unique_id=1542975319]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "activated an
+energized mode
+when under 50%
+health"
+horizontal_alignment = 1
+
+[node name="10" type="Label" parent="Book/BookArt/PageText" unique_id=2097466747]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "makes dot invisible
+to rockets, so that
+they can't aim"
+horizontal_alignment = 1
+
+[node name="11" type="Label" parent="Book/BookArt/PageText" unique_id=177368349]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "revives dot upon
+death with 25%
+health
+
+also 5 secs of
+invincibility
+"
+horizontal_alignment = 1
+
+[node name="12" type="Label" parent="Book/BookArt/PageText" unique_id=2014456800]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "makes death
+sequence last
+longer
+
+so it's more likely
+to get revived
+"
+horizontal_alignment = 1
+
+[node name="13" type="Label" parent="Book/BookArt/PageText" unique_id=109483478]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "makes the dot
+have invincibility
+time after getting hit
+
+especially useful
+against saws and
+lasers
+(or tanking a ton of
+rocket)"
+horizontal_alignment = 1
+
+[node name="14" type="Label" parent="Book/BookArt/PageText" unique_id=723614128]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "saws break down
+after damaging
+the dot for an
+amount of time"
+horizontal_alignment = 1
+
+[node name="15" type="Label" parent="Book/BookArt/PageText" unique_id=1016292759]
+visible = false
+offset_left = 21.524885
+offset_top = -212.78737
+offset_right = 507.44406
+offset_bottom = 146.90105
+rotation = -0.034906585
+theme_override_colors/font_color = Color(0.2938, 0.0676, 0.52, 1)
+theme_override_fonts/font = ExtResource("6_q0sk7")
+theme_override_font_sizes/font_size = 50
+text = "allows the dot
+to gain more
+healing per
+heal item"
 horizontal_alignment = 1
 
 [node name="NextPage" type="TextureButton" parent="Book" unique_id=1582689466]

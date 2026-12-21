@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	if GameState.skill_activations[8].activated:
 		$Sprite2D3/HealthHalfMark.visible = true
 		$OutlineSpeedSymbol2.visible = true
-		if (GameState.player.health / GameState.player.max_health) > 0.5:
+		if (GameState.player.health / GameState.player.max_health) < 0.5:
 			$OutlineSpeedSymbol.visible = true
 		else:
 			$OutlineSpeedSymbol.visible = false
