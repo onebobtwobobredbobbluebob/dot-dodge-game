@@ -23,6 +23,11 @@ func _process(delta: float) -> void:
 		lerp_time = 0.002
 	if GameState.skill_activations[3].activated:
 		lerp_time *= 20
+	if GameState.skill_activations[8].activated and health < max_health * 0.5:
+		lerp_time *= 0.2
+		$SpeedParticles.emitting = true
+	else:
+		$SpeedParticles.emitting = false
 	var x = get_global_mouse_position().x
 	var y = get_global_mouse_position().y
 	position.x = lerp(position.x, x, 1 - pow(lerp_time, delta))

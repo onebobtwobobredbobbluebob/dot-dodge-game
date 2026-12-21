@@ -21,7 +21,20 @@ func _physics_process(delta: float) -> void:
 		x = (GameState.player.health / GameState.player.max_health) * 230 + -233
 	
 	$Sprite2D3/HealthInsidesLaser.position.x = min((0.1) * 230 + -233, x)
-
+	
+	if GameState.skill_activations[8].activated:
+		$Sprite2D3/HealthHalfMark.visible = true
+		$OutlineSpeedSymbol2.visible = true
+		if (GameState.player.health / GameState.player.max_health) > 0.5:
+			$OutlineSpeedSymbol.visible = true
+		else:
+			$OutlineSpeedSymbol.visible = false
+	else:
+		$Sprite2D3/HealthHalfMark.visible = false
+		$OutlineSpeedSymbol2.visible = false
+	
+	$Sprite2D3/HealthHalfMark.position.x = min((0.5) * 230 + -233, x)
+	
 	$Sprite2D3/HealthHealEffect.position.x += (x - $Sprite2D3/HealthHealEffect.position.x) * 0.05
 	if $Sprite2D3/HealthInsides.position.x > x:
 		$Sprite2D3/HealthInsides.position.x += (x - $Sprite2D3/HealthInsides.position.x) * 0.05

@@ -12,12 +12,19 @@
 [ext_resource type="Script" uid="uid://8358sjvwhetm" path="res://ui/health_insides_laser.gd" id="7_du5ao"]
 [ext_resource type="Texture2D" uid="uid://dc331s1mykoa" path="res://assets/saw.png" id="8_2n7ww"]
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="9_qgbw2"]
+[ext_resource type="Script" uid="uid://6c1riiundgor" path="res://ui/sprite_2d.gd" id="12_joju2"]
 [ext_resource type="Script" uid="uid://c0uprr5wi0u78" path="res://ui/temp_bar.gd" id="12_qbm07"]
 [ext_resource type="Texture2D" uid="uid://do28hew4vjxt0" path="res://assets/health_bar_fillings_temp.png" id="12_s4co4"]
 
 [sub_resource type="Gradient" id="Gradient_d5n2w"]
 offsets = PackedFloat32Array(0, 0.6847826, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.875, 1, 1, 1, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_476av"]
+load_path = "res://.godot/imported/health_bar_fast_outline.png-6f648ae2a171ca04609c3f8599ee00ab.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jtfnb"]
+load_path = "res://.godot/imported/health_bar_fast_outline_activated.png-ca090a34943bdc5c94392b002a66655c.ctex"
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_20you"]
 particles_animation = true
@@ -115,6 +122,11 @@ texture = ExtResource("3_2lrnv")
 [node name="Sprite2D2" type="Sprite2D" parent="Sprite2D3" unique_id=611524799]
 texture = ExtResource("4_nmrkx")
 
+[node name="HealthHalfMark" type="Sprite2D" parent="Sprite2D3" unique_id=1238268519]
+modulate = Color(1, 0.9853333, 0.56, 0.39215687)
+position = Vector2(-158, 0)
+texture = ExtResource("3_u6yb3")
+
 [node name="HealthInsidesLaser" type="Sprite2D" parent="Sprite2D3" unique_id=155050079]
 modulate = Color(1, 1, 1, 0.5882353)
 position = Vector2(-210, 0)
@@ -140,6 +152,16 @@ scale = Vector2(4.215966, 0.45351568)
 texture = ExtResource("8_2n7ww")
 flip_h = true
 script = ExtResource("9_qgbw2")
+
+[node name="OutlineSpeedSymbol" type="Sprite2D" parent="." unique_id=1275979678]
+position = Vector2(0, -25)
+texture = SubResource("CompressedTexture2D_476av")
+script = ExtResource("12_joju2")
+
+[node name="OutlineSpeedSymbol2" type="Sprite2D" parent="." unique_id=514046893]
+position = Vector2(0, -25)
+texture = SubResource("CompressedTexture2D_jtfnb")
+script = ExtResource("12_joju2")
 
 [node name="HealParticles2" type="CPUParticles2D" parent="." unique_id=1633420727]
 light_mask = 257
@@ -205,7 +227,6 @@ position = Vector2(-108, 0)
 texture = ExtResource("3_u6yb3")
 
 [node name="HealthHealEffect" type="Sprite2D" parent="TempBar/Sprite2D3" unique_id=56205545]
-visible = false
 modulate = Color(0.9943333, 1, 0.65999997, 0.93333334)
 position = Vector2(-3, 0)
 texture = ExtResource("3_u6yb3")

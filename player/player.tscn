@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cjb52v77shcig" path="res://player/metal_overlay.gd" id="7_2ieo8"]
 [ext_resource type="Texture2D" uid="uid://u8d8hobii6dr" path="res://assets/skill/skill_notch_outline.png" id="9_8t03j"]
 [ext_resource type="Script" uid="uid://ctxqalbr4bmg2" path="res://player/laser_shield.gd" id="10_2ieo8"]
+[ext_resource type="Texture2D" uid="uid://bpeh4lg1x3a3h" path="res://assets/shop/particle_upgrade_white.png" id="12_ebec5"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_g6k8r"]
 particles_animation = true
@@ -25,9 +26,9 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.28937727)
 [sub_resource type="Gradient" id="Gradient_tqmet"]
 colors = PackedColorArray(0, 1, 0.35000014, 1, 0.05000007, 1, 0, 1)
 
-[sub_resource type="Gradient" id="Gradient_yw30f"]
-offsets = PackedFloat32Array(0, 0.0882353, 0.3137255)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.28937727, 1, 1, 1, 0)
+[sub_resource type="Gradient" id="Gradient_ebec5"]
+offsets = PackedFloat32Array(0, 0.14864865, 0.6621622, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_qjkh3"]
 offsets = PackedFloat32Array(0, 0.043956045, 0.113553114, 0.41391942, 0.5555556, 1)
@@ -52,6 +53,20 @@ colors = PackedColorArray(0.79, 1, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_d5n2w"]
 radius = 617.5
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_d5n2w"]
+particles_animation = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 3
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_yw30f"]
+offsets = PackedFloat32Array(0, 0.26126125, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.28937727)
+
+[sub_resource type="Gradient" id="Gradient_4v1cs"]
+offsets = PackedFloat32Array(0, 0.24324325, 0.5765766, 0.8333333, 1)
+colors = PackedColorArray(0.98, 0.83300006, 0, 0.4509804, 0.95000005, 1, 0, 1, 0.98, 0.83300006, 0, 0.7411765, 1, 0.68333334, 0, 1, 1, 0.68333334, 0, 0.5764706)
 
 [node name="Player" type="CharacterBody2D" unique_id=1011571958]
 script = ExtResource("1_rkbax")
@@ -117,7 +132,7 @@ angle_max = 100.0
 scale_amount_min = 3.0
 scale_amount_max = 10.0
 color = Color(1, 1, 1, 0.15686275)
-color_ramp = SubResource("Gradient_yw30f")
+color_ramp = SubResource("Gradient_ebec5")
 color_initial_ramp = SubResource("Gradient_qjkh3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571529856]
@@ -200,3 +215,27 @@ script = ExtResource("10_2ieo8")
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(2.2, 2.2)
 texture = ExtResource("4_yw30f")
+
+[node name="SpeedParticles" type="CPUParticles2D" parent="." unique_id=1736314554]
+material = SubResource("CanvasItemMaterial_d5n2w")
+emitting = false
+amount = 5
+texture = ExtResource("12_ebec5")
+explosiveness = 0.09
+emission_shape = 1
+emission_sphere_radius = 40.0
+spread = 180.0
+gravity = Vector2(0, -400)
+initial_velocity_min = 5.0
+initial_velocity_max = 100.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = -5.0
+linear_accel_max = -1.0
+angle_min = -10.0
+angle_max = 10.0
+scale_amount_min = 0.3
+color = Color(1, 1, 1, 0.47058824)
+color_ramp = SubResource("Gradient_yw30f")
+color_initial_ramp = SubResource("Gradient_4v1cs")
+anim_offset_max = 1.0
