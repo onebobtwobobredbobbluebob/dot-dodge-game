@@ -60,6 +60,7 @@ These skill can then be equipped onto a hexagonal grid, which you can expand wit
 <br>
 
 **other stuffs**
+
 NOTICE: I used an outside Godot plugin/addon for back-end of the leaderboard, so credit for that goes to the plugin's owner! (I found this plugin on the built in Godot asset store btw)
 
 The reason I made this game is so I can practice and learn my godot and art skills! I also just wanna make a game that's fun and one that I'll be proud of in the future! 
