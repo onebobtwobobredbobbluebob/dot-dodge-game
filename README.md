@@ -22,6 +22,8 @@ Art made by me using Krita
 Game made by me in Godot Engine  
 Also I'm decently new to using Godot, so if you see that my code is badly written, please tell me!
 
+
+
 **Features!**
 
 The main premise of this game is dodging objects and surviving as long as possible!
@@ -35,6 +37,9 @@ These skill can then be equipped onto a hexagonal grid, which you can expand wit
 <img width="1127" height="903" alt="Screenshot 2026-12-24 112819" src="https://github.com/user-attachments/assets/a84d7d40-1c33-48bf-9819-3b3af4e13aff" />
 <img width="1762" height="712" alt="Screenshot 2026-12-24 112857" src="https://github.com/user-attachments/assets/2350494f-e0a1-42f0-bfdd-3855d4c77858" />
 <img width="1897" height="1173" alt="Screenshot 2026-12-24 112924" src="https://github.com/user-attachments/assets/c8a07ae2-86cb-417d-8d98-5524ac1b12d5" />
+<br>
+<br>
+<br>
 
  **Enemies!**
 
