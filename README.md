@@ -21,7 +21,8 @@ To play this game, you can just click the itch page linked below! This will be r
 Art made by me using Krita  
 Game made by me in Godot Engine  
 Also I'm decently new to using Godot, so if you see that my code is badly written, please tell me!
-
+<br>
+<br>
 
 
 **Features!**
@@ -53,8 +54,12 @@ These skill can then be equipped onto a hexagonal grid, which you can expand wit
 
  Bombs - Explodes upon contact with player or other enemies, creating an area of damage
 
+ <img width="1917" height="1133" alt="image" src="https://github.com/user-attachments/assets/c252ffc5-492b-4c44-af46-b52df43554d1" />
+<br>
+<br>
+<br>
 
-
+**other stuffs**
 NOTICE: I used an outside Godot plugin/addon for back-end of the leaderboard, so credit for that goes to the plugin's owner! (I found this plugin on the built in Godot asset store btw)
 
 The reason I made this game is so I can practice and learn my godot and art skills! I also just wanna make a game that's fun and one that I'll be proud of in the future! 
